@@ -1,0 +1,53 @@
+db_a,db_b,curve_id_a,curve_id_b,match_tier,n_matched_pts,min_curve_len,matched_frac,mean_abs_dG,mean_abs_dD,interp_rmse_G,distance_km,depth_diff_m,PI_a,PI_b,p_eff_a_kPa,p_eff_b_kPa,site_a,site_b,macroarea_b
+facciorusso,gaudiosi,SPEC_166,GAU_079_Esanatoglia,exact_curve_duplicate,15,15,1.0,2.1e-05,0.0031,0.000827,0.025,0.0,4.0,4.0,130.0,130.0,Esanatoglia (MC),Esanatoglia,Marche1
+facciorusso,gaudiosi,SPEC_158,GAU_088_San_Severino_Marche_S1_C2_1,exact_curve_duplicate,16,16,1.0,7.1e-05,0.0024,0.000286,0.012,0.25,18.0,18.0,200.0,200.0,San Severino Marche (AN),SanSeverinoMarche,Marche1
+facciorusso,gaudiosi,SPEC_157,GAU_087_San_Severino_Marche_S1_C1,exact_curve_duplicate,15,17,0.8824,0.000142,0.0023,0.000309,0.012,0.0,19.0,19.0,130.0,130.0,San Severino Marche (AN),SanSeverinoMarche,Marche1
+facciorusso,gaudiosi,SPEC_163,GAU_089_Sefro_S1_C3,exact_curve_duplicate,16,16,1.0,0.000153,0.002,0.000161,0.015,0.0,27.0,27.0,150.0,150.0,Sefro (MC),Sefro,Marche1
+facciorusso,gaudiosi,SPEC_164,GAU_090_Sefro_S1_C4,exact_curve_duplicate,19,20,0.95,0.000179,0.0025,0.000227,0.015,0.0,26.0,26.0,180.0,180.0,Sefro (MC),Sefro,Marche1
+facciorusso,gaudiosi,SPEC_165,GAU_076_Castelraimondo,exact_curve_duplicate,15,18,0.8333,0.000735,0.0032,0.000864,0.011,0.0,17.0,17.0,190.0,190.0,Castelraimondo (MC),Castelraimondo,Marche1
+facciorusso,gaudiosi,SPEC_160,GAU_073_Apiro1,exact_curve_duplicate,15,18,0.8333,0.001245,0.0021,0.001295,0.091,0.0,30.0,30.0,90.0,90.0,Apiro (MC),Apiro,Marche1
+facciorusso,gaudiosi,SPEC_052,GAU_066_LAquila_MA8_S3_C3_RC,exact_curve_duplicate,18,18,1.0,0.00133,0.0,0.001342,0.515,0.0,15.0,15.0,150.0,150.0,Roio Piano (AQ),Roio Piano (L’Aquila),"Macroarea 8 Poggio Roio, Colle Roio, Roio Piano, Santa Rufina, Contrada Cavalli"
+facciorusso,gaudiosi,SPEC_161,GAU_074_Apiro2,exact_curve_duplicate,16,17,0.9412,0.001808,0.0027,0.002218,0.091,0.0,26.0,30.0,90.0,90.0,Apiro (MC),Apiro,Marche1
+facciorusso,gaudiosi,SPEC_159,GAU_075_Camerino,exact_curve_duplicate,16,18,0.8889,0.003697,0.0026,0.011201,0.203,0.125,36.0,36.0,120.0,120.0,Camerino - Vallicelle (MC),Camerino,Marche1
+facciorusso,gaudiosi,SPEC_124,GAU_025_NoceraUmbra,reprocessed_specimen_duplicate,17,22,0.7727,0.008729,5.8186,0.010492,0.126,0.0,18.0,18.0,70.0,70.0,Nocera Umbra-Isola (PG),Nocera Umbra,GNDT - Terremoto dell'Umbria-Marche
+ciancimino,gaudiosi,042_UNIROMA1,GAU_026_Borbona,exact_curve_duplicate,7,7,1.0,0.000714,0.0,0.000899,0.977,1.0,12.88,,53.0,80.0,BORBONA (RI),Borbona,Lazio
+ciancimino,gaudiosi,061_UNIROMA1,GAU_195_Roma_22P_C3_DSDSS,exact_curve_duplicate,7,7,1.0,0.001143,0.0271,0.001507,0.247,0.125,16.0,16.0,166.66666666666666,250.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,051_UNIROMA1,GAU_163_Ascoli,exact_curve_duplicate,8,8,1.0,0.00125,0.0625,0.001511,3.047,0.0,14.66,,67.0,100.0,ASCOLI PICENO (AP),AscoliPiceno,Marche3
+ciancimino,gaudiosi,096_UNIROMA1,GAU_200_Roma_3MS_C3_DSDSS2,exact_curve_duplicate,7,7,1.0,0.001286,0.0271,0.001868,0.178,0.05,21.0,21.0,733.3333333333333,1100.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,066_UNIROMA1,GAU_482_Spoleto_S2_C1,exact_curve_duplicate,7,7,1.0,0.001286,0.07,0.002197,2.061,0.0,17.0,17.0,190.0,285.0,SPOLETO (PG),Spoleto,Umbria
+ciancimino,gaudiosi,113_UNIROMA1,GAU_198_Roma_3MS_C1_DSDSS2,exact_curve_duplicate,6,7,0.8571,0.001333,0.0233,0.001336,0.178,0.05,23.0,23.0,666.6666666666666,1000.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,172_UNIROMA1,GAU_027_Castel_Sant_Angelo,exact_curve_duplicate,7,7,1.0,0.001429,0.1143,0.001549,1.079,0.0,29.7,29.7,67.0,100.0,CASTEL SANT'ANGELO (RI),CastelSantAngelo,Lazio
+ciancimino,gaudiosi,122_UNIROMA1,GAU_170_Maltignano,exact_curve_duplicate,8,8,1.0,0.001625,0.05,0.002011,1.986,0.0,24.97,,133.0,200.0,MALTIGNANO (AP),Maltignano,Marche3
+ciancimino,gaudiosi,074_UNIROMA1,GAU_064_LAquila_MA8_S3_C2_DSDSS_1,exact_curve_duplicate,8,9,0.8889,0.001625,0.16,0.033033,0.509,0.25,19.0,19.0,80.0,120.0,ROIO PIANO (AQ),Roio Piano (L’Aquila),"Macroarea 8 Poggio Roio, Colle Roio, Roio Piano, Santa Rufina, Contrada Cavalli"
+ciancimino,gaudiosi,209_UNIROMA1,GAU_000_Cagnano_Amiterno,exact_curve_duplicate,7,7,1.0,0.001714,0.0629,0.001873,0.388,0.0,37.01,,117.0,175.0,CAGNANO AMITERNO (RI),Cagnano Amiterno (AQ),Abruzzo
+ciancimino,gaudiosi,059_UNIROMA1,GAU_193_Roma_15MS_C3_DSDSS2,exact_curve_duplicate,6,6,1.0,0.001833,0.0133,0.002119,0.211,0.0,16.0,16.0,733.3333333333333,1100.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,104_UNIROMA1,GAU_190_Roma_14MSbis_C1_DSDSS_2,exact_curve_duplicate,6,6,1.0,0.001833,0.036,0.002331,0.274,0.1,22.0,22.0,333.3333333333333,500.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,103_UNIROMA1,GAU_189_Roma_14MSbis_C1_DSDSS_1,exact_curve_duplicate,6,6,1.0,0.001833,0.0133,0.002465,0.274,0.1,22.0,22.0,206.66666666666666,310.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,121_UNIROMA1,GAU_011_Montereale,exact_curve_duplicate,8,8,1.0,0.001875,0.075,0.002218,0.493,0.0,24.9,24.9,167.0,250.0,MONTEREALE (AQ),Montereale (AQ),Abruzzo
+ciancimino,gaudiosi,058_UNIROMA1,GAU_192_Roma_15MS_C3_DSDSS1,exact_curve_duplicate,6,7,0.8571,0.002,0.0267,0.001845,0.211,0.0,16.0,16.0,440.0,660.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,062_UNIROMA1,GAU_030_Leonessa,exact_curve_duplicate,8,8,1.0,0.002125,0.0587,0.002046,0.469,0.0,16.1,16.1,80.0,120.0,SANT ANGELO-LEONESSA (RI),Leonessa (Frazione_Santangelo),Lazio
+ciancimino,gaudiosi,085_UNIROMA1,GAU_475_Arrone,exact_curve_duplicate,8,8,1.0,0.002125,0.0313,0.002049,0.45,0.05,19.4,19.4,67.0,100.0,ARRONE (TR),Arrone,Umbria
+ciancimino,gaudiosi,025_UNIROMA1,GAU_191_Roma_14MSbis_C2_DSDSS,exact_curve_duplicate,7,8,0.875,0.002143,0.0271,0.002312,0.274,0.05,9.0,9.0,400.0,600.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,027_UNIROMA1,GAU_184_Roma_13MS_C2_DSDSS_1,exact_curve_duplicate,7,7,1.0,0.002286,0.02,0.00244,0.417,0.05,10.0,10.0,186.66666666666666,280.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,001_UNIROMA1,GAU_029_Cittareale,exact_curve_duplicate,8,8,1.0,0.002375,0.0462,0.002059,2.828,0.0,0.0,,67.0,100.0,CITTAREALE (RI),Cittareale,Lazio
+ciancimino,gaudiosi,190_UNIROMA1,GAU_031_Posta,exact_curve_duplicate,8,8,1.0,0.002375,0.0437,0.002293,1.749,0.0,31.4,31.4,67.0,100.0,POSTA (RI),Posta,Lazio
+ciancimino,gaudiosi,082_UNIROMA1,GAU_010_Farindola_San_Quirico,exact_curve_duplicate,7,7,1.0,0.002429,0.03,0.002876,1.21,0.25,19.1,,133.0,200.0,FARINDOLA (PE),Farindola S. Quirico (PE),Abruzzo
+ciancimino,gaudiosi,170_UNIROMA1,GAU_479_Montefranco,exact_curve_duplicate,7,8,0.875,0.002429,0.0514,0.011531,1.687,0.0,29.1,,31.0,46.0,MONTEFRANCO (TR),Montefranco,Umbria
+ciancimino,gaudiosi,026_UNIROMA1,GAU_032_Rieti_RI002_C1,exact_curve_duplicate,7,7,1.0,0.002571,0.09,0.002989,0.624,0.0,9.6,9.6,67.0,100.0,RIETI (RI),Rieti,Lazio
+ciancimino,gaudiosi,060_UNIROMA1,GAU_194_Roma_15MS_C3_DSDSS3,exact_curve_duplicate,5,5,1.0,0.0026,0.03,0.003274,0.211,0.0,16.0,16.0,1066.6666666666665,1600.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,028_UNIROMA1,GAU_185_Roma_13MS_C2_DSDSS_2,exact_curve_duplicate,8,8,1.0,0.002625,0.0262,0.002803,0.417,0.05,10.0,10.0,333.3333333333333,500.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,095_UNIROMA1,GAU_199_Roma_3MS_C3_DSDSS1,exact_curve_duplicate,6,6,1.0,0.002667,0.0233,0.003906,0.178,0.05,21.0,21.0,340.0,510.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,200_UNIROMA1,GAU_483_Spoleto_S2_CD5,exact_curve_duplicate,7,7,1.0,0.002857,0.05,0.002641,2.061,0.0,34.2,34.2,200.0,300.0,SPOLETO (PG),Spoleto,Umbria
+ciancimino,gaudiosi,075_UNIROMA1,GAU_065_LAquila_MA8_S3_C2_DSDSS_2,exact_curve_duplicate,9,9,1.0,0.003222,0.12,0.002522,0.509,0.25,19.0,19.0,166.66666666666666,250.0,ROIO PIANO (AQ),Roio Piano (L’Aquila),"Macroarea 8 Poggio Roio, Colle Roio, Roio Piano, Santa Rufina, Contrada Cavalli"
+ciancimino,gaudiosi,112_UNIROMA1,GAU_197_Roma_3MS_C1_DSDSS1,exact_curve_duplicate,6,6,1.0,0.003667,0.0333,0.004093,0.178,0.05,23.0,23.0,333.3333333333333,500.0,ROMA (RM),Palatino-Foro Romano,Palatino
+ciancimino,gaudiosi,092_UNIROMA1,GAU_478_Ferentillo,reprocessed_specimen_duplicate,8,8,1.0,0.00225,0.84,0.002352,0.357,0.0,20.6,20.6,200.0,300.0,FERENTILLO (TR),Ferentillo,Umbria
+ciancimino,gaudiosi,205_POLITO,GAU_164_CastelDiLama_S1_RC,reprocessed_specimen_duplicate,7,17,0.4118,0.042504,0.5,0.024604,1.261,0.0,36.0,36.0,248.1,248.08,CASTEL DI LAMA (AP),Castel di Lama,Marche3
+ciancimino,gaudiosi,091_POLITO,GAU_167_Cossignano,reprocessed_specimen_duplicate,7,18,0.3889,0.04502,0.9543,0.025765,0.524,0.0,20.6,20.6,231.1,231.1,COSSIGNANO (AP),Cossignano,Marche3
+ciancimino,gaudiosi,105_POLITO,GAU_003_Castel_Castagna,reprocessed_specimen_duplicate,4,18,0.2222,0.047075,0.47,0.022195,0.789,0.0,22.1,22.1,297.6,297.55,CASTEL CASTAGNA (TE),Castel Castagna (TE),Abruzzo
+ciancimino,gaudiosi,072_POLITO,GAU_171_MonteRinaldo,reprocessed_specimen_duplicate,7,18,0.3889,0.055466,0.5171,0.026827,0.292,0.0,18.4,18.4,349.0,348.99,MONTE RINALDO (FM),Monte Rinaldo,Marche3
+ciancimino,gaudiosi,064_POLITO,GAU_168_Folignano_RC,reprocessed_specimen_duplicate,3,17,0.1765,0.056237,0.65,0.036286,0.46,0.0,16.8,16.8,198.8,198.81,FOLIGNANO (AP),Folignano,Marche3
+ciancimino,gaudiosi,087_POLITO,GAU_173_Montefortino_RC_1,reprocessed_specimen_duplicate,1,17,0.0588,0.06024,0.49,0.032694,0.622,0.0,20.0,20.0,109.9,109.9,MONTEFORTINO (FM),Montefortino,Marche3
+ciancimino,gaudiosi,117_POLITO,GAU_174_Montelparo,reprocessed_specimen_duplicate,7,18,0.3889,0.06142,0.6571,0.031682,0.43,0.0,24.1,24.1,298.9,298.86,MONTELPARO (FM),Montelparo,Marche3
+ciancimino,gaudiosi,120_POLITO,GAU_169_Force,reprocessed_specimen_duplicate,2,18,0.1111,0.064015,0.685,0.028345,0.622,0.0,24.9,24.9,100.0,100.0,FORCE (AP),Force,Marche3
+ciancimino,gaudiosi,065_POLITO,GAU_158_AcquasantaTerme_RC,reprocessed_specimen_duplicate,0,14,0.0,,,0.025182,0.335,0.025,17.0,17.0,59.8,59.82,ACQUASANTA TERME (AP),Acquasanta Terme,Marche3
+ciancimino,gaudiosi,021_POLITO,GAU_172_Montedinove,reprocessed_specimen_duplicate,0,13,0.0,,,0.026678,0.499,0.0,7.9,7.9,60.1,60.1,MONTEDINOVE (AP),Montedinove,Marche3

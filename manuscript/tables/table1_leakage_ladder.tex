@@ -1,0 +1,46 @@
+% Auto-generated strictly from verified Phase 1-3 CSVs (seed=42).
+% Requires \usepackage{booktabs,amsmath,amssymb}
+\begin{table*}[htbp]
+\centering
+\caption{Multi-layer validation ladder across Experiment A, Experiment A2 ($\mathrm{PhysRes\text{-}TotalIso}$), and Experiment G1 (Feedforward Neural Networks) on Facciorusso (164 specimens, 55 geological sites). Confidence intervals report 2,000 site-cluster bootstrap 95\% BCa bounds; superscript stars report paired two-sided Holm--Wilcoxon significance vs.\ GPR at 55-Site LOSO ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$), and daggers ($^{\dagger}/^{\dagger\dagger\dagger}$) mark significant Damping LOSO MAE recovery over $\mathrm{PhysRes\text{-}MonoResid}$.}
+\label{tab:leakage_ladder}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+Target & Model & R0 $R^2$ [95\% BCa CI] & Rk(R0) & R1 $R^2$ & R2 LOSO $R^2$ [95\% BCa CI] & Rk(R2) / Sig. & R3 Stress $R^2$ & R2 Viol.(\%) \\
+\midrule
+$G/G_{\max}$ & Exact Darendeli (2001) & 0.936 [0.901, 0.949] & -- & 0.936 & 0.936 [0.901, 0.949] & -- & 0.938 & 0.0 \\
+$G/G_{\max}$ & GPR & 0.998 [0.998, 0.998] & 1 & 0.952 & 0.945 [0.924, 0.960] & 11 & 0.591 & 68.9 \\
+$G/G_{\max}$ & ExtraTrees & 0.981 [0.975, 0.985] & 10 & 0.977 & 0.975 [0.968, 0.979] & 1 ($^{***}$) & 0.977 & 89.0 \\
+$G/G_{\max}$ & BaggedTrees & 0.978 [0.971, 0.983] & 11 & 0.975 & 0.972 [0.964, 0.977] & 3 & 0.976 & 89.6 \\
+$G/G_{\max}$ & LightGBM & 0.991 [0.986, 0.994] & 4 & 0.973 & 0.968 [0.957, 0.975] & 8 & 0.969 & 49.4 \\
+$G/G_{\max}$ & XGBoost & 0.990 [0.987, 0.993] & 6 & 0.975 & 0.971 [0.963, 0.977] & 4 & 0.971 & 70.7 \\
+$G/G_{\max}$ & CatBoost & 0.994 [0.990, 0.995] & 3 & 0.976 & 0.973 [0.966, 0.979] & 2 ($^{***}$) & 0.974 & 58.5 \\
+$G/G_{\max}$ & CatBoost-PhysRes & 0.986 [0.974, 0.990] & 8 & 0.971 & 0.968 [0.954, 0.977] & 7 & 0.970 & 0.0 \\
+$G/G_{\max}$ & Physics-Constrained Ensemble & 0.991 [0.984, 0.994] & 5 & 0.973 & 0.970 [0.956, 0.977] & 5 & 0.966 & 0.0 \\
+$G/G_{\max}$ & CatBoost-PhysRes-TotalIso & -- & -- & 0.976 & 0.973 [0.964, 0.979] & -- ($^{***}$) & 0.970 & 0.0 \\
+$G/G_{\max}$ & Ensemble-PhysRes-TotalIso & -- & -- & 0.974 & 0.971 [0.961, 0.978] & -- ($^{***}$) & 0.968 & 0.0 \\
+$G/G_{\max}$ & MLP-Shallow (32) & 0.981 & -- & 0.894 & 0.924 & -- & 0.429 & 70.1 \\
+$G/G_{\max}$ & MLP-Deep (64,32) & 0.991 & -- & 0.954 & 0.888 & -- & 0.324 & 76.8 \\
+$G/G_{\max}$ & MLP-Shallow-PhysRes-TotalIso & 0.984 & -- & 0.953 & 0.953 & -- & 0.747 & 0.0 \\
+$G/G_{\max}$ & MLP-Deep-PhysRes-TotalIso & 0.994 & -- & 0.951 & 0.952 & -- & -0.185 & 0.0 \\
+\midrule
+$D$ (\%) & Exact Darendeli (2001) & 0.769 [0.716, 0.817] & -- & 0.769 & 0.769 [0.716, 0.817] & -- & 0.747 & 0.0 \\
+$D$ (\%) & GPR & 0.962 [0.951, 0.972] & 2 & 0.799 & 0.766 [0.618, 0.812] & 11 & -0.828 & 62.2 \\
+$D$ (\%) & ExtraTrees & 0.918 [0.889, 0.935] & 7 & 0.884 & 0.858 [0.754, 0.889] & 1 ($^{***}$) & 0.769 & 91.5 \\
+$D$ (\%) & BaggedTrees & 0.913 [0.878, 0.932] & 8 & 0.874 & 0.847 [0.701, 0.880] & 4 & 0.778 & 92.7 \\
+$D$ (\%) & LightGBM & 0.951 [0.936, 0.963] & 4 & 0.864 & 0.831 [0.647, 0.873] & 7 & 0.722 & 85.4 \\
+$D$ (\%) & XGBoost & 0.942 [0.925, 0.956] & 5 & 0.873 & 0.839 [0.668, 0.878] & 5 & 0.764 & 80.5 \\
+$D$ (\%) & CatBoost & 0.954 [0.941, 0.965] & 3 & 0.880 & 0.850 [0.699, 0.885] & 2 ($^{***}$) & 0.754 & 54.9 \\
+$D$ (\%) & CatBoost-PhysRes & 0.899 [0.858, 0.928] & 9 & 0.828 & 0.812 [0.678, 0.857] & 8 & 0.776 & 0.0 \\
+$D$ (\%) & Physics-Constrained Ensemble & 0.941 [0.920, 0.955] & 6 & 0.863 & 0.836 [0.673, 0.877] & 6 & 0.769 & 0.0 \\
+$D$ (\%) & CatBoost-PhysRes-TotalIso & -- & -- & 0.885 & 0.853 [0.711, 0.888] & -- ($^{***}$$^{\dagger\dagger\dagger}$) & 0.799 & 0.0 \\
+$D$ (\%) & Ensemble-PhysRes-TotalIso & -- & -- & 0.884 & 0.852 [0.694, 0.888] & -- ($^{***}$$^{\dagger}$) & 0.787 & 0.0 \\
+$D$ (\%) & MLP-Shallow (32) & 0.890 & -- & 0.864 & 0.847 & -- & 0.307 & 63.4 \\
+$D$ (\%) & MLP-Deep (64,32) & 0.936 & -- & 0.849 & 0.771 & -- & -5.554 & 68.3 \\
+$D$ (\%) & MLP-Shallow-PhysRes-TotalIso & 0.887 & -- & 0.867 & 0.832 & -- & -1.206 & 0.0 \\
+$D$ (\%) & MLP-Deep-PhysRes-TotalIso & 0.938 & -- & 0.845 & 0.753 & -- & -1.677 & 0.0 \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize Spearman R0 vs.\ R2 rank correlation (11 ML models): $G/G_{\max}$ $\rho = -0.327$ (95\% CI $[-0.582, -0.027]$, $p = 0.3292$); $D$ $\rho = 0.309$ (95\% CI $[0.064, 0.455]$, $p = 0.3572$).}
+\end{tabular}
+\end{table*}

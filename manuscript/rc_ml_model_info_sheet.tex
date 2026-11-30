@@ -1,0 +1,39 @@
+% Auto-generated strictly from verified Phase 1-3 CSVs (seed=42).
+% Requires \usepackage{booktabs,longtable,array,amsmath}
+\section*{RC-ML Model Info Sheet \& Minimum Reporting Checklist}
+\noindent\textbf{Audited Reference Architecture:} $\mathrm{PhysRes\text{-}TotalIso}$ (Darendeli 2001 prior + unconstrained CatBoost/Ensemble residual + specimen-wise isotonic projection, $\texttt{random\_seed}=42$) with Site-Disjoint Scaled/Additive Conformal UQ. Evaluated on 100\% empirical lab records (Facciorusso 164, Ciancimino 252, Gaudiosi 485 raw curves): 55-Site LOSO $G/G_{\max}$ $R^2 = 0.9728$ [$95\%$ BCa $0.964, 0.979$], $D$ $R^2 = 0.8532$ [$0.711, 0.888$], $0.00\%$ strain violations; Clean PoliTO RC $R^2 = 0.9408$ ($G/G_{\max}$) / $0.6665$ ($D$); CDSDSS $R^2 = 0.8939$ / $0.8238$; Clean Gaudiosi FG $R^2 = 0.9255$ / $0.6951$; In-situ domain gap $G_{0,\mathrm{lab}}/G_{0,\mathrm{field}} = 0.359$ ($N=55$).
+
+\subsection*{Kapoor \& Narayanan (2023) 21-Question Leakage Audit \& Bhatti/Bozorgzadeh Readiness Summary}
+\small
+\begin{longtable}{lp{2.4cm}p{5.5cm}p{6.2cm}}
+\toprule
+ID & Dimension & Audit Criterion & Empirical Verification \\
+\midrule
+\endfirsthead
+\toprule
+ID & Dimension & Audit Criterion & Empirical Verification \\
+\midrule
+\endhead
+\textbf{Q1} & Data Collection & Is the evaluation data strictly laboratory-measured without synthetic SDE/SRA augmentation? & PASS --- 100\% empirical (Facciorusso 164, Ciancimino 252, Gaudiosi 485 curves; SHA-256 hashed). \\
+\textbf{Q2} & Data Collection & Are cross-database overlaps and reprocessed test curves screened before external evaluation? & PASS --- 52 cross-archive duplicates detected (11 Fac + 41 Cian in Gaudiosi); deduplicated test cohort=275 FG curves. \\
+\textbf{Q3} & Data Collection & Are in-situ geophysical properties separated from disturbed laboratory small-strain moduli? & PASS --- N=55 paired Ciancimino tests show G0\_lab/G0\_field = 0.359x (96.4\% lab < field); G/Gmax evaluated cleanly. \\
+\textbf{Q4} & Data Cleaning & Are deterministic backfill / assumed values flagged and excluded from Damping model training? & PASS --- 190 backfilled Facciorusso D points isolated (D\_is\_measured=False); trained on 2,673 measured rows (Exp C: backfilled R2=0.432). \\
+\textbf{Q5} & Preprocessing & Are scalers fitted strictly within each training fold rather than across train+test? & PASS --- Global MinMaxScaler shifts R3 OOD MLP-Deep Damping by +3.4316 R2 (Exp G3). \\
+\textbf{Q6} & Preprocessing & Are missing values imputed strictly within each training fold (no global KNN/median imputation)? & PASS --- 518 missing gamma\_v\_pct rows and external medians computed strictly from training folds (Exp G3 \& E). \\
+\textbf{Q7} & Train-Test Split & Are correlated strain points from the same RC/CTS specimen kept in the same fold? & PASS --- Eliminating R0->R1 split removes GPR selection illusion (G/Gmax R2: 0.998 -> 0.952). \\
+\textbf{Q8} & Train-Test Split & Are multiple specimens from the same geological site/borehole kept in the same fold (LOSO)? & PASS --- 55-Site LOSO (R2): CatBoost-PhysRes-TotalIso R2 = 0.9728 (G/Gmax), 0.8532 (D) vs GPR 0.7657. \\
+\textbf{Q9} & Train-Test Split & Do training and conformal calibration sets occupy disjoint geological sites? & PASS --- 3-way site-disjoint 80/20 proper-train/cal split across 25 repeats x folds (Exp D). \\
+\textbf{Q10} & Train-Test Split & Is out-of-distribution stress \& plasticity generalization audited separately from interpolated CV? & PASS --- R3 high stress (>250 kPa) \& high PI (>30\%): CatBoost-PhysRes-TotalIso R2=0.8532 LOSO, R3 Stress D=0.7991. \\
+\textbf{Q11} & Feature Hygiene & Are post-test threshold strains (gamma\_l, gamma\_v) excluded from pre-test surrogates? & PASS --- Excluded: adding (gl, gv) under R0 inflates GPR G R2 to 0.9993 vs clean LOSO 0.7243 (Exp B1). \\
+\textbf{Q12} & Feature Hygiene & Is measured laboratory G/Gmax prohibited as an input when predicting Damping? & PASS --- Excluded: lab G/Gmax hijacks 49.7\% (\#1) TreeSHAP and inflates R2 LOSO to 0.8811 (Exps B2 \& H1). \\
+\textbf{Q13} & Feature Hygiene & Are harmonised external features restricted to jointly measured pre-test index/stress fields? & PASS --- External benchmarks use 8 jointly measured COMMON\_FEATURES\_NO\_OCR with explicit OCR/freq prior auditing. \\
+\textbf{Q14} & Model Selection & Is hyperparameter/topology tuning nested inside site-grouped inner CV (no test-set selection)? & PASS --- 5x3 nested CV eliminates [L1.1] Fold-Hacking optimism (+0.0517 MLP G/Gmax, +0.0154 XGB D; Exp G2). \\
+\textbf{Q15} & Model Selection & Are model comparisons tested against leakage-induced rank reversal? & PASS --- R0 vs R2 Spearman rho=-0.327 (G/Gmax); Holm-Wilcoxon confirms reversal (p=3.80e-05; Exp F). \\
+\textbf{Q16} & Physical Regularization & Are predicted G/Gmax and D curves guaranteed 0.00\% strain-monotonic without residual sign traps? & PASS --- PhysRes-TotalIso achieves 0.00\% curve violations and beats MonoResid on D (p=2.57e-06; zero MAE loss vs Direct p=1.0000). \\
+\textbf{Q17} & Physical Regularization & Are models audited on continuous confining-stress and plasticity diagnostic sweeps? & PASS --- PhysRes-TotalIso cuts confining-stress inversions vs GPR (44.3\% -> 18.6\% on G/Gmax; Exp H2). \\
+\textbf{Q18} & Uncertainty Quantification & Do conformal prediction intervals vary heteroscedastically with shear strain cleanly? & PASS --- Scaled CQR sharpness ratio=0.111 (95\% G/Gmax); beats Fixed externally on D Winkler (p=1.46e-07). \\
+\textbf{Q19} & Statistical Inference & Are cluster-level confidence intervals \& multiple-comparison p-values reported? & PASS --- 2,000 site-cluster bootstrap BCa/pct 95\% CIs + Holm-Bonferroni Wilcoxon across all families (Exp F). \\
+\textbf{Q20} & Sample-Size Scaling & Is multi-seed performance evaluated as a function of independent site count K? & PASS --- K=5..45 (10 seeds): at K=5 PoliTO D, CatBoost-PhysRes-TotalIso=0.637+/-0.059 vs GPR 0.533+/-0.081. \\
+\textbf{Q21} & External Generalization & Are cross-apparatus (CDSDSS vs RC) and damping-reduction strata (FVD/HPB/RF) reported separately? & PASS --- PoliTO RC G/Gmax=0.9408, CDSDSS G/Gmax=0.8939, Clean Gaudiosi G/Gmax=0.9255 (Exp E). \\
+\bottomrule
+\end{longtable}

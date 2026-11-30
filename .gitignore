@@ -1,0 +1,29 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw third-party archives under data/ (keep data/README.md tracked)
+data/*
+!data/README.md
+data/**/*.xlsx
+data/**/*.xls
+data/**/*.mat
+data/**/*.zip
+data/**/*.csv
+
+# Training scratch, temporary outputs, & OS noise
+catboost_info/
+*.tmp
+~$*
+.DS_Store
+Thumbs.db

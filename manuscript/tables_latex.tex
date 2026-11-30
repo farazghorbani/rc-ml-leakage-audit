@@ -1,0 +1,187 @@
+% Auto-generated strictly from verified Phase 1-3 CSVs (seed=42, zero manual edits).
+% Requires \usepackage{booktabs,amsmath,amssymb}
+
+\begin{table*}[htbp]
+\centering
+\caption{Internal Facciorusso validation ladder comparing Row-Random (R0, leaked) to Specimen-Grouped (R1), 55-Site LOSO (R2), and Out-of-Domain Stress (R3) with 2,000 site-cluster bootstrap 95\% BCa confidence intervals.}
+\label{tab:leakage_ladder_ci}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+Target & Model & R0 $R^2$ [95\% BCa CI] & Rk(R0) & R1 $R^2$ & R2 LOSO $R^2$ [95\% BCa CI] & Rk(R2) & R3 Stress $R^2$ & R2 Viol.(\%) \\
+\midrule
+$G/G_{\max}$ & GPR & 0.998 [0.998, 0.998] & 1 & 0.952 & 0.945 [0.924, 0.960] & 11 & 0.591 & 68.9 \\
+$G/G_{\max}$ & ExtraTrees & 0.981 [0.975, 0.985] & 10 & 0.977 & 0.975 [0.968, 0.979] & 1 & 0.977 & 89.0 \\
+$G/G_{\max}$ & BaggedTrees & 0.978 [0.971, 0.983] & 11 & 0.975 & 0.972 [0.964, 0.977] & 3 & 0.976 & 89.6 \\
+$G/G_{\max}$ & LightGBM & 0.991 [0.986, 0.994] & 4 & 0.973 & 0.968 [0.957, 0.975] & 8 & 0.969 & 49.4 \\
+$G/G_{\max}$ & XGBoost & 0.990 [0.987, 0.993] & 6 & 0.975 & 0.971 [0.963, 0.977] & 4 & 0.971 & 70.7 \\
+$G/G_{\max}$ & CatBoost & 0.994 [0.990, 0.995] & 3 & 0.976 & 0.973 [0.966, 0.979] & 2 & 0.974 & 58.5 \\
+$G/G_{\max}$ & CatBoost-PhysRes & 0.986 [0.974, 0.990] & 8 & 0.971 & 0.968 [0.954, 0.977] & 7 & 0.970 & 0.0 \\
+$G/G_{\max}$ & Physics-Constrained Ensemble & 0.991 [0.984, 0.994] & 5 & 0.973 & 0.970 [0.956, 0.977] & 5 & 0.966 & 0.0 \\
+$G/G_{\max}$ & CatBoost-PhysRes-TotalIso & -- & -- & 0.976 & 0.973 [0.964, 0.979] & -- & 0.970 & 0.0 \\
+$G/G_{\max}$ & Ensemble-PhysRes-TotalIso & -- & -- & 0.974 & 0.971 [0.961, 0.978] & -- & 0.968 & 0.0 \\
+$G/G_{\max}$ & Exact Darendeli (2001) & 0.936 [0.901, 0.949] & -- & 0.936 & 0.936 [0.901, 0.949] & -- & 0.938 & 0.0 \\
+\midrule
+$D$ (\%) & GPR & 0.962 [0.951, 0.972] & 2 & 0.799 & 0.766 [0.618, 0.812] & 11 & -0.828 & 62.2 \\
+$D$ (\%) & ExtraTrees & 0.918 [0.889, 0.935] & 7 & 0.884 & 0.858 [0.754, 0.889] & 1 & 0.769 & 91.5 \\
+$D$ (\%) & BaggedTrees & 0.913 [0.878, 0.932] & 8 & 0.874 & 0.847 [0.701, 0.880] & 4 & 0.778 & 92.7 \\
+$D$ (\%) & LightGBM & 0.951 [0.936, 0.963] & 4 & 0.864 & 0.831 [0.647, 0.873] & 7 & 0.722 & 85.4 \\
+$D$ (\%) & XGBoost & 0.942 [0.925, 0.956] & 5 & 0.873 & 0.839 [0.668, 0.878] & 5 & 0.764 & 80.5 \\
+$D$ (\%) & CatBoost & 0.954 [0.941, 0.965] & 3 & 0.880 & 0.850 [0.699, 0.885] & 2 & 0.754 & 54.9 \\
+$D$ (\%) & CatBoost-PhysRes & 0.899 [0.858, 0.928] & 9 & 0.828 & 0.812 [0.678, 0.857] & 8 & 0.776 & 0.0 \\
+$D$ (\%) & Physics-Constrained Ensemble & 0.941 [0.920, 0.955] & 6 & 0.863 & 0.836 [0.673, 0.877] & 6 & 0.769 & 0.0 \\
+$D$ (\%) & CatBoost-PhysRes-TotalIso & -- & -- & 0.885 & 0.853 [0.711, 0.888] & -- & 0.799 & 0.0 \\
+$D$ (\%) & Ensemble-PhysRes-TotalIso & -- & -- & 0.884 & 0.852 [0.694, 0.888] & -- & 0.787 & 0.0 \\
+$D$ (\%) & Exact Darendeli (2001) & 0.769 [0.716, 0.817] & -- & 0.769 & 0.769 [0.716, 0.817] & -- & 0.747 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Non-parametric two-sided Wilcoxon signed-rank tests (Holm--Bonferroni adjusted within hypothesis families) quantifying GPR rank reversal, $\mathrm{PhysRes\text{-}TotalIso}$ damping recovery over $\mathrm{PhysRes\text{-}MonoResid}$, and CQR Winkler score improvements.}
+\label{tab:wilcoxon_holm}
+\small
+\begin{tabular}{llllccccc}
+\toprule
+Hypothesis Family & Regime & Target & Model A vs. Model B & $N$ & $\Delta$ (A$-$B) & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ & $r_{rb}$ \\
+\midrule
+selection\_reversal\_gpr\_vs\_peers & rung0\_row\_random & $G/G_{\max}$ & GPR vs. ExtraTrees & 55 & -0.0148 & 1.46e-10 & 2.92e-09 & -0.994 \\
+selection\_reversal\_gpr\_vs\_peers & rung2\_site\_loso & $G/G_{\max}$ & GPR vs. ExtraTrees & 55 & +0.0150 & 1.65e-06 & 2.14e-05 & +0.743 \\
+selection\_reversal\_gpr\_vs\_peers & rung2\_site\_loso & $D$ & GPR vs. Ensemble-PhysRes-TotalIso & 55 & +0.3951 & 1.34e-06 & 1.87e-05 & +0.749 \\
+selection\_reversal\_gpr\_vs\_peers & external\_r3lab\_polito & $G/G_{\max}$ & GPR vs. Ensemble-PhysRes-TotalIso & 104 & +0.0097 & 0.0065 & 0.0387 & +0.308 \\
+selection\_reversal\_gpr\_vs\_peers & external\_r3lab\_polito & $D$ & GPR vs. Ensemble-PhysRes-TotalIso & 104 & +0.2431 & 0.0025 & 0.0176 & +0.341 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & CatBoost-PhysRes-TotalIso vs. CatBoost-PhysRes & 55 & -0.2118 & 1.43e-07 & 2.57e-06 & -0.816 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & XGBoost-PhysRes-TotalIso vs. XGBoost-PhysRes & 55 & -0.2004 & 2.32e-05 & 0.0004 & -0.656 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & LightGBM-PhysRes-TotalIso vs. LightGBM-PhysRes & 55 & -0.1553 & 0.0002 & 0.0024 & -0.577 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & Ensemble-PhysRes-TotalIso vs. Physics-Constrained Ensemble & 55 & -0.0769 & 0.0010 & 0.0112 & -0.509 \\
+physres\_totaliso\_vs\_direct & rung2\_site\_loso & $G/G_{\max}$ & CatBoost-PhysRes-TotalIso vs. CatBoost & 55 & -0.0006 & 0.4660 & 1.0000 & -0.113 \\
+physres\_totaliso\_vs\_direct & rung2\_site\_loso & $D$ & CatBoost-PhysRes-TotalIso vs. CatBoost & 55 & -0.0026 & 0.5243 & 1.0000 & -0.099 \\
+uq\_winkler\_cqr\_vs\_fixed & uq\_site\_disjoint\_68 & $G/G_{\max}$ & Site-Disjoint Scaled CQR vs. Site-Disjoint Fixed / Homoscedastic Conformal & 55 & -0.0204 & 9.69e-06 & 0.0001 & -0.686 \\
+uq\_winkler\_cqr\_vs\_fixed & uq\_site\_disjoint\_68 & $D$ & Site-Disjoint Additive CQR vs. Site-Disjoint Fixed / Homoscedastic Conformal & 55 & -0.5195 & 1.39e-06 & 1.67e-05 & -0.748 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0354 & 0.0023 & 0.0182 & +0.345 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $D$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -5.9977 & 9.12e-09 & 1.46e-07 & -0.649 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_68 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0468 & 1.47e-08 & 2.20e-07 & -0.640 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Layer 4 uncertainty quantification audit across Homoscedastic Fixed Conformal, Standard Additive CQR, and Stabilized Scaled CQR on Facciorusso (25 site-disjoint folds) and Frozen External PoliTO RC (104 curves).}
+\label{tab:uq_audit}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+Benchmark / Target & Nominal & Protocol & PICP & MPIW & Winkler & Small ($<10^{-3}\%$) & Large ($\ge 10^{-1}\%$) & Bound Viol.(\%) \\
+\midrule
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 95\% & Leaked Pooled-OOF Fixed Conformal & 0.951 & 0.1485 & 0.2346 & 0.1022 & 0.2015 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 95\% & Site-Disjoint Fixed / Homoscedastic Conformal & 0.952 & 0.1534 & 0.2417 & 0.1054 & 0.2088 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 95\% & Site-Disjoint Laplacian Constant Band & 0.900 & 0.1068 & 0.2897 & 0.0720 & 0.1421 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 95\% & Site-Disjoint Additive CQR & 0.945 & 0.1396 & 0.2423 & 0.0644 & 0.2076 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 95\% & Site-Disjoint Scaled CQR & 0.949 & 0.1596 & 0.2613 & 0.0301 & 0.2702 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 68\% & Leaked Pooled-OOF Fixed Conformal & 0.681 & 0.0337 & 0.1171 & 0.0223 & 0.0419 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 68\% & Site-Disjoint Fixed / Homoscedastic Conformal & 0.689 & 0.0363 & 0.1189 & 0.0239 & 0.0455 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 68\% & Site-Disjoint Laplacian Constant Band & 0.723 & 0.0428 & 0.1171 & 0.0282 & 0.0541 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 68\% & Site-Disjoint Additive CQR & 0.681 & 0.0360 & 0.1067 & 0.0100 & 0.0578 & 0.00 \\
+Facciorusso (25-Fold Site CV) $G/G_{\max}$ & 68\% & Site-Disjoint Scaled CQR & 0.675 & 0.0434 & 0.1029 & 0.0042 & 0.0780 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 95\% & Leaked Pooled-OOF Fixed Conformal & 0.951 & 6.0858 & 9.1994 & 5.6088 & 6.5095 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 95\% & Site-Disjoint Fixed / Homoscedastic Conformal & 0.951 & 6.4332 & 9.4194 & 5.8554 & 7.0239 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 95\% & Site-Disjoint Laplacian Constant Band & 0.936 & 5.6746 & 9.5569 & 5.2912 & 5.9836 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 95\% & Site-Disjoint Additive CQR & 0.943 & 6.1077 & 9.4941 & 5.1735 & 8.3123 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 95\% & Site-Disjoint Scaled CQR & 0.938 & 6.4453 & 9.8269 & 4.5635 & 12.1606 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 68\% & Leaked Pooled-OOF Fixed Conformal & 0.681 & 1.9079 & 4.3039 & 1.9079 & 1.9079 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 68\% & Site-Disjoint Fixed / Homoscedastic Conformal & 0.688 & 2.0414 & 4.3296 & 2.0411 & 2.0251 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 68\% & Site-Disjoint Laplacian Constant Band & 0.726 & 2.2895 & 4.3644 & 2.2854 & 2.2760 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 68\% & Site-Disjoint Additive CQR & 0.692 & 2.0909 & 4.0846 & 1.8826 & 3.1120 & 0.00 \\
+Facciorusso (25-Fold Site CV) $D$ (\%) & 68\% & Site-Disjoint Scaled CQR & 0.693 & 2.4997 & 4.2314 & 1.8723 & 5.4206 & 0.00 \\
+\midrule
+PoliTO RC External (104 Curves) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Fixed Conformal & 0.895 & 0.1642 & 0.3670 & 0.0996 & 0.1951 & 0.00 \\
+PoliTO RC External (104 Curves) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Additive CQR & 0.906 & 0.1642 & 0.3259 & 0.0505 & 0.1952 & 0.00 \\
+PoliTO RC External (104 Curves) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Scaled CQR & 0.923 & 0.1965 & 0.3163 & 0.0187 & 0.2360 & 0.00 \\
+PoliTO RC External (104 Curves) $G/G_{\max}$ & 68\% & Frozen Site-Disjoint Fixed Conformal & 0.435 & 0.0339 & 0.1973 & 0.0209 & 0.0381 & 0.00 \\
+PoliTO RC External (104 Curves) $G/G_{\max}$ & 68\% & Frozen Site-Disjoint Additive CQR & 0.521 & 0.0498 & 0.1586 & 0.0060 & 0.0660 & 0.00 \\
+PoliTO RC External (104 Curves) $G/G_{\max}$ & 68\% & Frozen Site-Disjoint Scaled CQR & 0.586 & 0.0682 & 0.1504 & 0.0037 & 0.0925 & 0.00 \\
+PoliTO RC External (104 Curves) $D$ (\%) & 95\% & Frozen Site-Disjoint Fixed Conformal & 0.832 & 6.3419 & 26.3567 & 5.9050 & 6.5616 & 0.00 \\
+PoliTO RC External (104 Curves) $D$ (\%) & 95\% & Frozen Site-Disjoint Additive CQR & 0.836 & 5.6924 & 24.1996 & 4.6058 & 7.9211 & 0.00 \\
+PoliTO RC External (104 Curves) $D$ (\%) & 95\% & Frozen Site-Disjoint Scaled CQR & 0.853 & 6.0001 & 20.2730 & 3.8868 & 10.6594 & 0.00 \\
+PoliTO RC External (104 Curves) $D$ (\%) & 68\% & Frozen Site-Disjoint Fixed Conformal & 0.477 & 1.9820 & 9.3593 & 1.9820 & 1.9820 & 0.00 \\
+PoliTO RC External (104 Curves) $D$ (\%) & 68\% & Frozen Site-Disjoint Additive CQR & 0.477 & 2.1579 & 8.9760 & 1.7093 & 3.5182 & 0.00 \\
+PoliTO RC External (104 Curves) $D$ (\%) & 68\% & Frozen Site-Disjoint Scaled CQR & 0.504 & 2.6719 & 8.4977 & 1.6476 & 5.7562 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Layer 5 frozen external $R^2$ generalization on clean Ciancimino (2023) ($0$ duplicates) and cross-database genealogy inflation under Borderon-style pooled training (164 Facciorusso + 231 Ciancimino FG = 395 curves) tested on Gaudiosi (2023).}
+\label{tab:external_r3lab_genealogy}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Target & Model & PoliTO RC (104) & CDSDSS (127) & Gaudiosi Dups (42) & Gaudiosi Full (317) & Gaudiosi Clean (275) \\
+\midrule
+$G/G_{\max}$ & Exact Darendeli (2001) & 0.9136 & 0.8539 & 0.9405 & 0.9176 & 0.9134 \\
+$G/G_{\max}$ & GPR & 0.9273 & 0.8579 & -- & -- & -- \\
+$G/G_{\max}$ & ExtraTrees & 0.9542 & 0.8808 & 0.9890 & 0.9294 & 0.9193 \\
+$G/G_{\max}$ & CatBoost & 0.9447 & 0.8976 & 0.9844 & 0.9254 & 0.9154 \\
+$G/G_{\max}$ & XGBoost & 0.9501 & 0.8894 & 0.9871 & 0.9286 & 0.9186 \\
+$G/G_{\max}$ & CatBoost-PhysRes-TotalIso & 0.9408 & 0.8939 & 0.9869 & 0.9277 & 0.9176 \\
+$G/G_{\max}$ & Ensemble-PhysRes-TotalIso & 0.9449 & 0.8940 & 0.9905 & 0.9282 & 0.9177 \\
+\midrule
+$D$ (\%) & Exact Darendeli (2001) & 0.5817 & 0.7882 & 0.6747 & 0.6656 & 0.6594 \\
+$D$ (\%) & GPR & 0.6016 & 0.7181 & -- & -- & -- \\
+$D$ (\%) & ExtraTrees & 0.6591 & 0.8045 & 0.7469 & 0.7027 & 0.6879 \\
+$D$ (\%) & CatBoost & 0.6582 & 0.8152 & 0.7239 & 0.6994 & 0.6896 \\
+$D$ (\%) & XGBoost & 0.6571 & 0.8044 & 0.7562 & 0.6974 & 0.6788 \\
+$D$ (\%) & CatBoost-PhysRes-TotalIso & 0.6665 & 0.8238 & 0.7446 & 0.7065 & 0.6933 \\
+$D$ (\%) & Ensemble-PhysRes-TotalIso & 0.6690 & 0.8191 & 0.7522 & 0.7108 & 0.6968 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Phase 3 Layer 1 and physical-integrity audit: Feedforward MLP leakage collapse (G1), 24-candidate test-assisted selection bias $[\mathrm{L1.1}]$ vs. $5\times 3$ nested site-CV (G2), global preprocessing shifts $[\mathrm{L1.2}]$ (G3), and confining-stress sweep physical inversion rates (H2).}
+\label{tab:phase3_l1_physics}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Audit Module & Configuration / Target & Metric A & Metric B & Delta / Low-Stress Viol. & Physical Viol.(\%) \\
+\midrule
+G1 MLP ($G/G_{\max}$) & MLP-Shallow (32) & R0: 0.9814 & R2: 0.9238 & Ext RC: 0.9127 & R2=70.1\% \\
+G1 MLP ($G/G_{\max}$) & MLP-Deep (64,32) & R0: 0.9912 & R2: 0.8883 & Ext RC: 0.8762 & R2=76.8\% \\
+G1 MLP ($G/G_{\max}$) & MLP-Shallow-PhysRes-TotalIso & R0: 0.9839 & R2: 0.9531 & Ext RC: 0.9266 & R2=0.0\% \\
+G1 MLP ($G/G_{\max}$) & MLP-Deep-PhysRes-TotalIso & R0: 0.9941 & R2: 0.9520 & Ext RC: 0.8655 & R2=0.0\% \\
+G1 MLP ($D$) & MLP-Shallow (32) & R0: 0.8904 & R2: 0.8470 & Ext RC: 0.6128 & R2=63.4\% \\
+G1 MLP ($D$) & MLP-Deep (64,32) & R0: 0.9359 & R2: 0.7709 & Ext RC: 0.4692 & R2=68.3\% \\
+G1 MLP ($D$) & MLP-Shallow-PhysRes-TotalIso & R0: 0.8869 & R2: 0.8322 & Ext RC: 0.6179 & R2=0.0\% \\
+G1 MLP ($D$) & MLP-Deep-PhysRes-TotalIso & R0: 0.9379 & R2: 0.7531 & Ext RC: 0.3225 & R2=0.0\% \\
+\midrule
+G2 [L1.1] ($G/G_{\max}$) & MLP (24 cands) & Nested: 0.9151 & GlobBest: 0.9541 & FoldHack: +0.0517 & Glob: +0.0390 \\
+G2 [L1.1] ($G/G_{\max}$) & XGBoost (24 cands) & Nested: 0.9700 & GlobBest: 0.9711 & FoldHack: +0.0017 & Glob: +0.0011 \\
+G2 [L1.1] ($D$) & MLP (24 cands) & Nested: 0.8415 & GlobBest: 0.8396 & FoldHack: +0.0082 & Glob: -0.0019 \\
+G2 [L1.1] ($D$) & XGBoost (24 cands) & Nested: 0.8445 & GlobBest: 0.8560 & FoldHack: +0.0154 & Glob: +0.0115 \\
+\midrule
+G3 [L1.2] ($D$) & MLP-Deep / StandardScaler (rung3\_ood\_high\_stress) & Clean: -5.5536 & Leaked: -9.0869 & $\Delta R^2$: -3.5333 & -- \\
+G3 [L1.2] ($D$) & MLP-Deep / MinMaxScaler (rung3\_ood\_high\_stress) & Clean: -2.5919 & Leaked: 0.8397 & $\Delta R^2$: +3.4316 & -- \\
+G3 [L1.2] ($D$) & GPR / MedianImputer (rung3\_ood\_high\_stress) & Clean: -0.5865 & Leaked: 0.5636 & $\Delta R^2$: +1.1501 & -- \\
+G3 [L1.2] ($D$) & GPR / KNNImputer\_k5 (rung3\_ood\_high\_stress) & Clean: -0.5283 & Leaked: 0.5432 & $\Delta R^2$: +1.0715 & -- \\
+G3 [L1.2] ($G/G_{\max}$) & MLP-Deep / KNNImputer\_k5 (rung3\_ood\_high\_stress) & Clean: -0.1750 & Leaked: 0.6101 & $\Delta R^2$: +0.7851 & -- \\
+G3 [L1.2] ($D$) & GPR / StandardScaler (rung3\_ood\_high\_stress) & Clean: -0.8278 & Leaked: -0.1798 & $\Delta R^2$: +0.6480 & -- \\
+\midrule
+H2 Sweep ($G/G_{\max}$) & Exact Darendeli (2001) & StressViol: 0.0\% & LowStress($\le$100kPa): 0.0\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+H2 Sweep ($G/G_{\max}$) & GPR & StressViol: 44.3\% & LowStress($\le$100kPa): 40.7\% & PI-OrderViol: 45.8\% & Strain=41.7\% \\
+H2 Sweep ($G/G_{\max}$) & ExtraTrees & StressViol: 28.3\% & LowStress($\le$100kPa): 24.1\% & PI-OrderViol: 23.3\% & Strain=100.0\% \\
+H2 Sweep ($G/G_{\max}$) & CatBoost & StressViol: 41.3\% & LowStress($\le$100kPa): 53.3\% & PI-OrderViol: 27.5\% & Strain=83.3\% \\
+H2 Sweep ($G/G_{\max}$) & CatBoost-PhysRes-TotalIso & StressViol: 18.6\% & LowStress($\le$100kPa): 17.8\% & PI-OrderViol: 13.3\% & Strain=0.0\% \\
+H2 Sweep ($G/G_{\max}$) & Ensemble-PhysRes-TotalIso & StressViol: 13.2\% & LowStress($\le$100kPa): 11.5\% & PI-OrderViol: 13.3\% & Strain=0.0\% \\
+H2 Sweep ($D$) & Exact Darendeli (2001) & StressViol: 0.0\% & LowStress($\le$100kPa): 0.0\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+H2 Sweep ($D$) & GPR & StressViol: 27.9\% & LowStress($\le$100kPa): 47.0\% & PI-OrderViol: 10.0\% & Strain=54.2\% \\
+H2 Sweep ($D$) & ExtraTrees & StressViol: 38.7\% & LowStress($\le$100kPa): 45.2\% & PI-OrderViol: 17.5\% & Strain=100.0\% \\
+H2 Sweep ($D$) & CatBoost & StressViol: 25.7\% & LowStress($\le$100kPa): 41.1\% & PI-OrderViol: 5.0\% & Strain=100.0\% \\
+H2 Sweep ($D$) & CatBoost-PhysRes-TotalIso & StressViol: 14.6\% & LowStress($\le$100kPa): 20.4\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+H2 Sweep ($D$) & Ensemble-PhysRes-TotalIso & StressViol: 17.9\% & LowStress($\le$100kPa): 19.6\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
