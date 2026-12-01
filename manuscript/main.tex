@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{../results/figures/}}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+
+\title{\textbf{Multi-Layer Leakage Auditing, Physics-Guided Monotonicity, and Site-Disjoint Conformal Uncertainty for Laboratory Cyclic Soil Surrogates}}
+
+\author{
+  [Author Name]$^{1,*}$ \and [Author Name]$^{2}$ \\
+  \small $^{1}$[Affiliation Placeholder 1] \\
+  \small $^{2}$[Affiliation Placeholder 2] \\
+  \small $^{*}$Corresponding author: \texttt{[corresponding.author@institution.edu]}
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} Resonant column testing; Shear modulus reduction; Material damping ratio; Isotonic regression; TreeSHAP attribution; Database genealogy.
+
+\vspace{0.4em}
+\input{sections/highlights}
+
+\clearpage
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+
+% =========================================================================
+% MAIN FIGURES (1--7)
+% =========================================================================
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_leakage_ladder_reversal.pdf}
+    \caption{Multi-layer leakage ladder and model-selection reversal across validation rungs \texttt{R0} (Row-Random), \texttt{R1} (Specimen-Grouped K-Fold), \texttt{R2} (\texttt{55-Site LOSO}), and \texttt{R3} (Out-of-Domain High Confining Stress $p' > 250\text{ kPa}$ and High Plasticity $PI > 30\%$) on Facciorusso (2020/2021) for \textbf{(a)} $G/G_{\max}$ ($2,863$ points) and \textbf{(b)} measured damping ratio $D$ ($2,673$ points). Gaussian Process Regression (\texttt{GPR}) ranks \#1 at leaked \texttt{R0} for $G/G_{\max}$ ($R^2 = 0.998$) and \#2 for $D$ ($R^2 = 0.962$), yet collapses to \#11 at \texttt{55-Site LOSO} ($R^2 = 0.945$ and $0.766$) and $R^2 = -0.828$ under \texttt{R3} high-stress extrapolation (Spearman \texttt{R0} vs.\ \texttt{R2} rank correlation for $G/G_{\max}$: $\rho = -0.327$, 95\% CI $[-0.582, -0.027]$). Insets summarize \texttt{[L2]} target-threshold (Experiment~B1) and lab-$G/G_{\max}$ (Experiment~B2) inflation.}
+    \label{fig:fig1_leakage_ladder_reversal}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_monotonicity_and_physres_ablation.pdf}
+    \caption{Physical consistency audit and Experiment~A2 architectural fix. \textbf{(a)} Direct black-box models violate strain monotonicity on $49.4\%$--$92.7\%$ of test curves at \texttt{R2} (\texttt{55-Site LOSO}), whereas $\mathrm{PhysRes\text{-}TotalIso}$ enforces $0.00\%$ pair and curve violations. \textbf{(b)} Lifting tree-level \texttt{monotone\_constraints} from the residual ($\mathrm{PhysRes\text{-}MonoResid}$) to unconstrained residual learning plus specimen-wise total-curve isotonic projection ($\mathrm{PhysRes\text{-}TotalIso}$) restores Damping LOSO $R^2$ (\texttt{CatBoost-PhysRes-TotalIso}: $R^2 = 0.853$ vs.\ \texttt{CatBoost-PhysRes}: $0.812$, $p_{\mathrm{Holm}} = 2.57\times 10^{-6}$). \textbf{(c)} Representative \texttt{R2 LOSO} specimen curve (\texttt{SPEC\_031}) demonstrating zig-zag behavior in \texttt{BaggedTrees} vs.\ smooth monotonic \texttt{CatBoost-PhysRes-TotalIso}.}
+    \label{fig:fig2_monotonicity_and_physres_ablation}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_uq_heteroscedastic_cqr.pdf}
+    \caption{Layer~4 UQ calibration audit across $25$ site-disjoint folds ($5\text{ repeats} \times 5\text{ site folds}$) on Facciorusso using \texttt{CatBoost-PhysRes-TotalIso}. \textbf{(a1--a2)} Mean interval width (\texttt{MPIW}) and empirical \texttt{PICP} across strain bins for $G/G_{\max}$ at $95\%$ and $68\%$ nominal levels: \texttt{Site-Disjoint Scaled CQR} tightens small-strain width ($\mathrm{PICP} = 0.949$, sharpness ratio $0.111$) relative to \texttt{Homoscedastic Fixed Conformal}, while \texttt{Leaked Pooled-OOF Fixed} underestimates intervals. \textbf{(b1)} On heavy-tailed $95\%$ Damping, standard \texttt{Site-Disjoint Additive CQR} avoids large-strain multiplicative blowup ($\mathrm{PICP} = 0.943$, $\mathrm{MPIW} = 6.1077\%$) while stabilized \texttt{Scaled CQR} improves $\ge 10^{-1}\%$ coverage ($0.854$ vs.\ Fixed $0.789$). \textbf{(b2)} Representative specimen envelope (\texttt{SPEC\_001}) illustrating $0.00\%$ monotonic upper/lower bounds.}
+    \label{fig:fig3_uq_heteroscedastic_cqr}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_genealogy_and_g0_mirage.pdf}
+    \caption{Cross-database genealogy audit and in-situ vs.\ laboratory $G_0$ gap. \textbf{(a)} Pooled training ($164$ Facciorusso $+$ $231$ Ciancimino FG $= 395$ curves) evaluated frozen on Gaudiosi (2023) fine-grained curves ($42$ overlapping duplicate curves vs.\ $317$ contaminated full FG vs.\ $275$ clean deduplicated FG): \texttt{XGBoost} scores $R^2 = 0.9871$ on duplicate curves vs.\ $R^2 = 0.9186$ on clean deduplicated curves ($\Delta R^2_{\mathrm{dup}} = +0.0685$). \textbf{(b)} Empirical attenuation on paired Ciancimino specimens ($N = 55$): laboratory $G_{0,\mathrm{lab}}$ averages $0.359\times$ of in-situ $G_{0,\mathrm{field}}$ ($\mathrm{median} = 0.291\times$, $96.4\%$ lab $<$ field, mean attenuation $64.1\%$).}
+    \label{fig:fig4_genealogy_and_g0_mirage}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig5_external_r3lab_ciancimino.pdf}
+    \caption{Layer~5 frozen external \texttt{R3-LAB} evaluation on Ciancimino et al.\ (2023) ($0$ duplicates with Facciorusso). \textbf{(a)} Frozen $G/G_{\max}$ $R^2$ on \texttt{PoliTO RC} ($104$ curves), \texttt{PoliTO excl.\ 252\_POLITO} ($103$ curves), and cross-apparatus \texttt{UniRoma1 CDSDSS} ($127$ curves), showing \texttt{GPR} degradation vs.\ \texttt{ExtraTrees} and $\mathrm{PhysRes\text{-}TotalIso}$. \textbf{(b)} External \texttt{PoliTO RC} damping MAE stratified by reduction method (\texttt{FVD} $n=22$, \texttt{HPB} $n=58$, \texttt{RF} $n=24$). \textbf{(c)} Frozen UQ transfer on \texttt{PoliTO RC} ($95\%$ $G/G_{\max}$), where \texttt{Frozen Scaled CQR} reduces strain-bin failure and lowers overall Winkler score ($0.3163$ vs.\ Fixed $0.3670$).}
+    \label{fig:fig5_external_r3lab_ciancimino}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig6_shap_and_stress_physics.pdf}
+    \caption{Interpretability distortion and confining-stress physical integrity. \textbf{(a1--a2)} Exact \texttt{CatBoost} out-of-fold TreeSHAP shifts comparing Clean \texttt{55-Site LOSO} vs.\ Leaked \texttt{[L2]} experiments: threshold leakage ($\gamma_l, \gamma_v$) demotes $PI$ by $4$ ranks while lab $G/G_{\max}$ hijacks $49.7\%$ (\#1 rank) of Damping attribution away from cyclic strain and soil state. \textbf{(b1--b2)} Confining-stress sweeps ($\sigma'_0 \in [25, 600]\text{ kPa}$ at $PI = 25\%$) showing Exact Darendeli (2001) obeying $0.0\%$ stress/strain inversions vs.\ \texttt{GPR} ($44.3\%$ stress inversions on $G/G_{\max}$) and \texttt{CatBoost-PhysRes-TotalIso} ($18.6\%$ stress inversions, $0.0\%$ strain violations).}
+    \label{fig:fig6_shap_and_stress_physics}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig7_site_learning_curve_and_mlp_audit.pdf}
+    \caption{Independent sample-size scaling and Layer~1 neural and preprocessing audits. \textbf{(a1--a2)} Site-count learning curve across $10$ random seeds ($K = 5$--$45$ training sites on Facciorusso) evaluated on held-out $10$-site Facciorusso and frozen external \texttt{PoliTO RC} Damping: at $K = 5$ sites on \texttt{PoliTO RC}, \texttt{CatBoost-PhysRes-TotalIso} achieves $R^2 = 0.637 \pm 0.059$ vs.\ \texttt{GPR} $R^2 = 0.533 \pm 0.081$. \textbf{(b1)} Neural network (\texttt{MLP-Deep}) collapses across the ladder (Damping \texttt{R0} $R^2 = 0.936$ $\to$ \texttt{R2 LOSO} $0.771$, $68.3\%$ curve violations), while \texttt{MLP-Deep-PhysRes-TotalIso} enforces $0.00\%$ violations from \texttt{R1}--\texttt{R3} and External. \textbf{(b2)} \texttt{[L1.1]} $24$-candidate test-assisted selection optimism vs.\ $5\times 3$ nested site-CV alongside \textbf{(b3)} \texttt{[L1.2]} global scaling/imputation shifts at \texttt{R3 Stress}.}
+    \label{fig:fig7_site_learning_curve_and_mlp_audit}
+\end{figure*}
+
+% =========================================================================
+% MAIN TABLES
+% =========================================================================
+
+\input{tables/table1_leakage_ladder.tex}
+\input{tables/table2_l1_l2_feature_and_backfill_audit.tex}
+
+% Extracted verbatim from manuscript/tables_latex.tex to avoid duplicate tab:uq_audit labels
+\begin{table*}[htbp]
+\centering
+\caption{Non-parametric two-sided Wilcoxon signed-rank tests (Holm--Bonferroni adjusted within hypothesis families) quantifying GPR rank reversal, $\mathrm{PhysRes\text{-}TotalIso}$ damping recovery over $\mathrm{PhysRes\text{-}MonoResid}$, and CQR Winkler score improvements.}
+\label{tab:wilcoxon_holm}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllccccc}
+\toprule
+Hypothesis Family & Regime & Target & Model A vs. Model B & $N$ & $\Delta$ (A$-$B) & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ & $r_{rb}$ \\
+\midrule
+selection\_reversal\_gpr\_vs\_peers & rung0\_row\_random & $G/G_{\max}$ & GPR vs. ExtraTrees & 55 & -0.0148 & 1.46e-10 & 2.92e-09 & -0.994 \\
+selection\_reversal\_gpr\_vs\_peers & rung2\_site\_loso & $G/G_{\max}$ & GPR vs. ExtraTrees & 55 & +0.0150 & 1.65e-06 & 2.14e-05 & +0.743 \\
+selection\_reversal\_gpr\_vs\_peers & rung2\_site\_loso & $D$ & GPR vs. Ensemble-PhysRes-TotalIso & 55 & +0.3951 & 1.34e-06 & 1.87e-05 & +0.749 \\
+selection\_reversal\_gpr\_vs\_peers & external\_r3lab\_polito & $G/G_{\max}$ & GPR vs. Ensemble-PhysRes-TotalIso & 104 & +0.0097 & 0.0065 & 0.0387 & +0.308 \\
+selection\_reversal\_gpr\_vs\_peers & external\_r3lab\_polito & $D$ & GPR vs. Ensemble-PhysRes-TotalIso & 104 & +0.2431 & 0.0025 & 0.0176 & +0.341 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & CatBoost-PhysRes-TotalIso vs. CatBoost-PhysRes & 55 & -0.2118 & 1.43e-07 & 2.57e-06 & -0.816 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & XGBoost-PhysRes-TotalIso vs. XGBoost-PhysRes & 55 & -0.2004 & 2.32e-05 & 0.0004 & -0.656 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & LightGBM-PhysRes-TotalIso vs. LightGBM-PhysRes & 55 & -0.1553 & 0.0002 & 0.0024 & -0.577 \\
+physres\_totaliso\_vs\_monoresid & rung2\_site\_loso & $D$ & Ensemble-PhysRes-TotalIso vs. Physics-Constrained Ensemble & 55 & -0.0769 & 0.0010 & 0.0112 & -0.509 \\
+physres\_totaliso\_vs\_direct & rung2\_site\_loso & $G/G_{\max}$ & CatBoost-PhysRes-TotalIso vs. CatBoost & 55 & -0.0006 & 0.4660 & 1.0000 & -0.113 \\
+physres\_totaliso\_vs\_direct & rung2\_site\_loso & $D$ & CatBoost-PhysRes-TotalIso vs. CatBoost & 55 & -0.0026 & 0.5243 & 1.0000 & -0.099 \\
+uq\_winkler\_cqr\_vs\_fixed & uq\_site\_disjoint\_68 & $G/G_{\max}$ & Site-Disjoint Scaled CQR vs. Site-Disjoint Fixed / Homoscedastic Conformal & 55 & -0.0204 & 9.69e-06 & 0.0001 & -0.686 \\
+uq\_winkler\_cqr\_vs\_fixed & uq\_site\_disjoint\_68 & $D$ & Site-Disjoint Additive CQR vs. Site-Disjoint Fixed / Homoscedastic Conformal & 55 & -0.5195 & 1.39e-06 & 1.67e-05 & -0.748 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0354 & 0.0023 & 0.0182 & +0.345 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $D$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -5.9977 & 9.12e-09 & 1.46e-07 & -0.649 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_68 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0468 & 1.47e-08 & 2.20e-07 & -0.640 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Phase 3 Layer 1 and physical-integrity audit: Feedforward MLP leakage collapse (G1), 24-candidate test-assisted selection bias $[\mathrm{L1.1}]$ vs.\ $5\times 3$ nested site-CV (G2), global preprocessing shifts $[\mathrm{L1.2}]$ (G3), and confining-stress sweep physical inversion rates (H2).}
+\label{tab:phase3_l1_physics}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Audit Module & Configuration / Target & Metric A & Metric B & Delta / Low-Stress Viol. & Physical Viol.(\%) \\
+\midrule
+G1 MLP ($G/G_{\max}$) & MLP-Shallow (32) & R0: 0.9814 & R2: 0.9238 & Ext RC: 0.9127 & R2=70.1\% \\
+G1 MLP ($G/G_{\max}$) & MLP-Deep (64,32) & R0: 0.9912 & R2: 0.8883 & Ext RC: 0.8762 & R2=76.8\% \\
+G1 MLP ($G/G_{\max}$) & MLP-Shallow-PhysRes-TotalIso & R0: 0.9839 & R2: 0.9531 & Ext RC: 0.9266 & R2=0.0\% \\
+G1 MLP ($G/G_{\max}$) & MLP-Deep-PhysRes-TotalIso & R0: 0.9941 & R2: 0.9520 & Ext RC: 0.8655 & R2=0.0\% \\
+G1 MLP ($D$) & MLP-Shallow (32) & R0: 0.8904 & R2: 0.8470 & Ext RC: 0.6128 & R2=63.4\% \\
+G1 MLP ($D$) & MLP-Deep (64,32) & R0: 0.9359 & R2: 0.7709 & Ext RC: 0.4692 & R2=68.3\% \\
+G1 MLP ($D$) & MLP-Shallow-PhysRes-TotalIso & R0: 0.8869 & R2: 0.8322 & Ext RC: 0.6179 & R2=0.0\% \\
+G1 MLP ($D$) & MLP-Deep-PhysRes-TotalIso & R0: 0.9379 & R2: 0.7531 & Ext RC: 0.3225 & R2=0.0\% \\
+\midrule
+G2 [L1.1] ($G/G_{\max}$) & MLP (24 cands) & Nested: 0.9151 & GlobBest: 0.9541 & FoldHack: +0.0517 & Glob: +0.0390 \\
+G2 [L1.1] ($G/G_{\max}$) & XGBoost (24 cands) & Nested: 0.9700 & GlobBest: 0.9711 & FoldHack: +0.0017 & Glob: +0.0011 \\
+G2 [L1.1] ($D$) & MLP (24 cands) & Nested: 0.8415 & GlobBest: 0.8396 & FoldHack: +0.0082 & Glob: -0.0019 \\
+G2 [L1.1] ($D$) & XGBoost (24 cands) & Nested: 0.8445 & GlobBest: 0.8560 & FoldHack: +0.0154 & Glob: +0.0115 \\
+\midrule
+G3 [L1.2] ($D$) & MLP-Deep / StandardScaler (rung3\_ood\_high\_stress) & Clean: -5.5536 & Leaked: -9.0869 & $\Delta R^2$: -3.5333 & -- \\
+G3 [L1.2] ($D$) & MLP-Deep / MinMaxScaler (rung3\_ood\_high\_stress) & Clean: -2.5919 & Leaked: 0.8397 & $\Delta R^2$: +3.4316 & -- \\
+G3 [L1.2] ($D$) & GPR / MedianImputer (rung3\_ood\_high\_stress) & Clean: -0.5865 & Leaked: 0.5636 & $\Delta R^2$: +1.1501 & -- \\
+G3 [L1.2] ($D$) & GPR / KNNImputer\_k5 (rung3\_ood\_high\_stress) & Clean: -0.5283 & Leaked: 0.5432 & $\Delta R^2$: +1.0715 & -- \\
+G3 [L1.2] ($G/G_{\max}$) & MLP-Deep / KNNImputer\_k5 (rung3\_ood\_high\_stress) & Clean: -0.1750 & Leaked: 0.6101 & $\Delta R^2$: +0.7851 & -- \\
+G3 [L1.2] ($D$) & GPR / StandardScaler (rung3\_ood\_high\_stress) & Clean: -0.8278 & Leaked: -0.1798 & $\Delta R^2$: +0.6480 & -- \\
+\midrule
+H2 Sweep ($G/G_{\max}$) & Exact Darendeli (2001) & StressViol: 0.0\% & LowStress($\le$100kPa): 0.0\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+H2 Sweep ($G/G_{\max}$) & GPR & StressViol: 44.3\% & LowStress($\le$100kPa): 40.7\% & PI-OrderViol: 45.8\% & Strain=41.7\% \\
+H2 Sweep ($G/G_{\max}$) & ExtraTrees & StressViol: 28.3\% & LowStress($\le$100kPa): 24.1\% & PI-OrderViol: 23.3\% & Strain=100.0\% \\
+H2 Sweep ($G/G_{\max}$) & CatBoost & StressViol: 41.3\% & LowStress($\le$100kPa): 53.3\% & PI-OrderViol: 27.5\% & Strain=83.3\% \\
+H2 Sweep ($G/G_{\max}$) & CatBoost-PhysRes-TotalIso & StressViol: 18.6\% & LowStress($\le$100kPa): 17.8\% & PI-OrderViol: 13.3\% & Strain=0.0\% \\
+H2 Sweep ($G/G_{\max}$) & Ensemble-PhysRes-TotalIso & StressViol: 13.2\% & LowStress($\le$100kPa): 11.5\% & PI-OrderViol: 13.3\% & Strain=0.0\% \\
+H2 Sweep ($D$) & Exact Darendeli (2001) & StressViol: 0.0\% & LowStress($\le$100kPa): 0.0\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+H2 Sweep ($D$) & GPR & StressViol: 27.9\% & LowStress($\le$100kPa): 47.0\% & PI-OrderViol: 10.0\% & Strain=54.2\% \\
+H2 Sweep ($D$) & ExtraTrees & StressViol: 38.7\% & LowStress($\le$100kPa): 45.2\% & PI-OrderViol: 17.5\% & Strain=100.0\% \\
+H2 Sweep ($D$) & CatBoost & StressViol: 25.7\% & LowStress($\le$100kPa): 41.1\% & PI-OrderViol: 5.0\% & Strain=100.0\% \\
+H2 Sweep ($D$) & CatBoost-PhysRes-TotalIso & StressViol: 14.6\% & LowStress($\le$100kPa): 20.4\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+H2 Sweep ($D$) & Ensemble-PhysRes-TotalIso & StressViol: 17.9\% & LowStress($\le$100kPa): 19.6\% & PI-OrderViol: 0.0\% & Strain=0.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\input{tables/table3_uq_calibration_and_external.tex}
+\input{tables/table4_external_r3lab_and_genealogy.tex}
+
+\clearpage
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\clearpage
+\appendix
+\input{rc_ml_model_info_sheet.tex}
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
