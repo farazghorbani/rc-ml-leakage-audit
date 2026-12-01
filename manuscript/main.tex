@@ -85,7 +85,7 @@
 \begin{figure*}[htbp]
     \centering
     \includegraphics[width=\textwidth]{fig6_shap_and_stress_physics.pdf}
-    \caption{Interpretability distortion and confining-stress physical integrity. \textbf{(a1--a2)} Exact \texttt{CatBoost} out-of-fold TreeSHAP shifts comparing Clean \texttt{55-Site LOSO} vs.\ Leaked \texttt{[L2]} experiments: threshold leakage ($\gamma_l, \gamma_v$) demotes $PI$ by $4$ ranks while lab $G/G_{\max}$ hijacks $49.7\%$ (\#1 rank) of Damping attribution away from cyclic strain and soil state. \textbf{(b1--b2)} Confining-stress sweeps ($\sigma'_0 \in [25, 600]\text{ kPa}$ at $PI = 25\%$) showing Exact Darendeli (2001) obeying $0.0\%$ stress/strain inversions vs.\ \texttt{GPR} ($44.3\%$ stress inversions on $G/G_{\max}$) and \texttt{CatBoost-PhysRes-TotalIso} ($18.6\%$ stress inversions, $0.0\%$ strain violations).}
+    \caption{Interpretability distortion and confining-pressure physical integrity. \textbf{(a1--a2)} Exact \texttt{CatBoost} out-of-fold TreeSHAP shifts comparing Clean \texttt{55-Site LOSO} vs.\ Leaked \texttt{[L2]} experiments: threshold leakage ($\gamma_l, \gamma_v$) demotes $PI$ by $4$ ranks while lab $G/G_{\max}$ hijacks $49.7\%$ (\#1 rank) of Damping attribution away from cyclic strain and soil state. \textbf{(b1--b2)} Confining-pressure sweeps ($p' \in [25, 600]\text{ kPa}$ at $PI = 25\%$) showing Exact Darendeli (2001) obeying $0.0\%$ pressure/strain inversions vs.\ \texttt{GPR} ($44.3\%$ pressure inversions on $G/G_{\max}$) and \texttt{CatBoost-PhysRes-TotalIso} ($18.6\%$ pressure inversions, $0.0\%$ strain violations).}
     \label{fig:fig6_shap_and_stress_physics}
 \end{figure*}
 
@@ -127,10 +127,11 @@ physres\_totaliso\_vs\_direct & rung2\_site\_loso & $G/G_{\max}$ & CatBoost-Phys
 physres\_totaliso\_vs\_direct & rung2\_site\_loso & $D$ & CatBoost-PhysRes-TotalIso vs. CatBoost & 55 & -0.0026 & 0.5243 & 1.0000 & -0.099 \\
 uq\_winkler\_cqr\_vs\_fixed & uq\_site\_disjoint\_68 & $G/G_{\max}$ & Site-Disjoint Scaled CQR vs. Site-Disjoint Fixed / Homoscedastic Conformal & 55 & -0.0204 & 9.69e-06 & 0.0001 & -0.686 \\
 uq\_winkler\_cqr\_vs\_fixed & uq\_site\_disjoint\_68 & $D$ & Site-Disjoint Additive CQR vs. Site-Disjoint Fixed / Homoscedastic Conformal & 55 & -0.5195 & 1.39e-06 & 1.67e-05 & -0.748 \\
-uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0354 & 0.0023 & 0.0182 & +0.345 \\
+uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0354 & 0.0023 & 0.0182 & +0.345$^{\dagger}$ \\
 uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_95 & $D$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -5.9977 & 9.12e-09 & 1.46e-07 & -0.649 \\
 uq\_winkler\_cqr\_vs\_fixed & external\_uq\_polito\_68 & $G/G_{\max}$ & Frozen Site-Disjoint Scaled CQR vs. Frozen Site-Disjoint Fixed Conformal & 104 & -0.0468 & 1.47e-08 & 2.20e-07 & -0.640 \\
 \bottomrule
+\multicolumn{9}{p{0.95\textwidth}}{\footnotesize $^{\dagger}$On \texttt{external\_uq\_polito\_95} ($G/G_{\max}$), \texttt{Frozen Scaled CQR} lowers the mean curve Winkler score ($\Delta_{\mathrm{mean}} = -0.0354$) via large-strain tail outliers, while the two-sided Wilcoxon signed-rank test favors \texttt{Fixed} on curve medians and ranks ($\mathrm{median\_diff} = +0.0335$, $r_{rb} = +0.345$).} \\
 \end{tabular}%
 }
 \end{table*}
@@ -193,6 +194,9 @@ H2 Sweep ($D$) & Ensemble-PhysRes-TotalIso & StressViol: 17.9\% & LowStress($\le
 \clearpage
 \appendix
 \input{rc_ml_model_info_sheet.tex}
+
+\section*{Supplementary Material}
+Complete unabridged supplementary tables (Supplementary Tables~S1--S9, covering SHA-256 raw archive digests, the 52-pair cross-archive duplicate registry, full R0--R3 regression and monotonicity metrics, cluster-bootstrap CIs and pairwise Holm--Wilcoxon tests, Layer~1 neural/selection/preprocessing grids, Layer~2 proxy/backfill/TreeSHAP tables, strain-stratified conformal UQ tables, external \texttt{Exact-OCR}/$0.25\text{ Hz}$ sensitivity and Facciorusso-only Gaudiosi slices, and 10-seed site learning curves alongside confining-pressure sweep metrics) are provided in the standalone companion file \texttt{manuscript/supplementary\_tables.tex}.
 
 \clearpage
 \bibliographystyle{unsrtnat}

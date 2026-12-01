@@ -2,7 +2,7 @@
 % Requires \usepackage{booktabs,amsmath,amssymb}
 \begin{table*}[htbp]
 \centering
-\caption{Layer 4 conformal UQ audit across Facciorusso (25 site-disjoint folds; \texttt{CatBoost-PhysRes-TotalIso} backbone) and Frozen External PoliTO RC (104 curves). Winkler scores for CQR variants carry paired Holm--Wilcoxon significance stars vs.\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$).}
+\caption{Layer 4 conformal UQ audit across Facciorusso (25 site-disjoint folds; \texttt{CatBoost-PhysRes-TotalIso} backbone) and Frozen External PoliTO RC (104 curves). Winkler scores for CQR variants carry paired Holm--Wilcoxon significance stars vs.\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$). Dagger ($^{\dagger}$) on PoliTO RC $95\%$ $G/G_{\max}$ Scaled CQR (0.3163) indicates that mean curve Winkler improves ($\Delta_{\mathrm{mean}}=-0.0354$) while two-sided Holm--Wilcoxon favors Fixed on curve medians/ranks ($\mathrm{median\_diff}=+0.0335$, $r_{rb}=+0.345$, $p_{\mathrm{Holm}}=0.0182$).}
 \label{tab:uq_audit}
 \small
 \begin{tabular}{llcccccccc}
@@ -36,7 +36,7 @@ Facciorusso (25-Fold) $D$ (\%) & 68\% & Site-Disjoint Scaled CQR & 0.693 & 2.499
 \midrule
 PoliTO RC Ext.\ (104) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Fixed Conformal & 0.895 & 0.1642 & 0.3670 & 0.0996 & 0.1951 & 0.510 & 0.00 \\
 PoliTO RC Ext.\ (104) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Additive CQR & 0.906 & 0.1642 & 0.3259$^{\mathrm{n.s.}}$ & 0.0505 & 0.1952 & 0.259 & 0.00 \\
-PoliTO RC Ext.\ (104) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Scaled CQR & 0.923 & 0.1965 & 0.3163$^{*}$ & 0.0187 & 0.2360 & 0.079 & 0.00 \\
+PoliTO RC Ext.\ (104) $G/G_{\max}$ & 95\% & Frozen Site-Disjoint Scaled CQR & 0.923 & 0.1965 & 0.3163$^{\dagger}$ & 0.0187 & 0.2360 & 0.079 & 0.00 \\
 PoliTO RC Ext.\ (104) $G/G_{\max}$ & 68\% & Frozen Site-Disjoint Fixed Conformal & 0.435 & 0.0339 & 0.1973 & 0.0209 & 0.0381 & 0.548 & 0.00 \\
 PoliTO RC Ext.\ (104) $G/G_{\max}$ & 68\% & Frozen Site-Disjoint Additive CQR & 0.521 & 0.0498 & 0.1586$^{***}$ & 0.0060 & 0.0660 & 0.090 & 0.00 \\
 PoliTO RC Ext.\ (104) $G/G_{\max}$ & 68\% & Frozen Site-Disjoint Scaled CQR & 0.586 & 0.0682 & 0.1504$^{***}$ & 0.0037 & 0.0925 & 0.040 & 0.00 \\

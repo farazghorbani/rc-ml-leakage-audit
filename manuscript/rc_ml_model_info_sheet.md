@@ -10,15 +10,15 @@
 | **Conformal UQ Calibration** | `95%` $G/G_{\max}$ `Scaled CQR`: `PICP = 0.949`, sharpness ratio `0.111`; `95%` $D$ `Additive CQR`: `PICP = 0.943`, `MPIW = 6.108%`; external `PoliTO RC` `95%` $G/G_{\max}$ Winkler `0.3163` vs Fixed `0.3670` |
 | **Deployment Boundary (`G0` Gap)** | Normalized $G/G_{\max}$ & $D$ ONLY — paired Ciancimino data ($N = 55$) show $G_{0,\mathrm{lab}}/G_{0,\mathrm{field}} = 0.359$ (`median = 0.291`, `96.4%` lab < field) |
 
-## 2. Bhatti et al. (2026) Empirical Validation Readiness Mapping (`R0–R5`)
+## 2. Bhatti et al. (2026) Empirical Validation Readiness Mapping (`RL0–RL5`)
 | Readiness Level | Geotechnical Evaluation Scope | Benchmark Metrics (`CatBoost-PhysRes-TotalIso` vs. Leaked / Black-Box Failure Mode) |
 | --- | --- | --- |
-| **R0** (`Leaked`) | Row-random point split (curve leakage) | `GPR` $G/G_{\max}$ $R^2 = 0.998$ (#1) vs. R2 LOSO `0.945` (#11); `[L2]` thresholds inflate `GPR` $G$ to `0.9993` |
-| **R1** (`Specimen-GKF`) | Specimen-grouped 5-fold CV | `CatBoost-PhysRes-TotalIso`: $D$ $R^2 = 0.8846$ (`0.00%` viol.) vs. `CatBoost-PhysRes` `0.8281` |
-| **R2** (`55-Site LOSO`) | Site/borehole-disjoint internal CV | `CatBoost-PhysRes-TotalIso`: $G/G_{\max}$ $R^2 = 0.9728$, $D = 0.8532$ vs. `MLP-Deep` `0.7709` (`68.3%` viol.) |
-| **R3** (`OOD + Physics`) | High stress ($>250$ kPa) & PI ($>30\%$) + sweeps | Cuts $G/G_{\max}$ stress inversions from `44.3%` (`GPR`) to `18.6%` with `0.00%` strain violations |
-| **R4** (`External R3-LAB`) | Zero-duplicate multi-archive & apparatus transfer | `PoliTO RC` ($D = 0.6665$), `CDSDSS` ($D = 0.8238$), `Clean Gaudiosi` ($G/G_{\max} = 0.9255$ vs. dup `0.9871`) |
-| **R5** (`Operational Scope`) | Field-coupling $G_0$ & UQ boundary disclosure | Explicit $G_{0,\mathrm{lab}}/G_{0,\mathrm{field}} = 0.359$ attenuation disclosure + frozen conformal UQ bounds (`0.00%` monotone viol.) |
+| **RL0** (`Leaked`) | Row-random point split (curve leakage) | `GPR` $G/G_{\max}$ $R^2 = 0.998$ (#1) vs. R2 LOSO `0.945` (#11); `[L2]` thresholds inflate `GPR` $G$ to `0.9993` |
+| **RL1** (`Specimen-GKF`) | Specimen-grouped 5-fold CV | `CatBoost-PhysRes-TotalIso`: $D$ $R^2 = 0.8846$ (`0.00%` viol.) vs. `CatBoost-PhysRes` `0.8281` |
+| **RL2** (`55-Site LOSO`) | Site/borehole-disjoint internal CV | `CatBoost-PhysRes-TotalIso`: $G/G_{\max}$ $R^2 = 0.9728$, $D = 0.8532$ vs. `MLP-Deep` `0.7709` (`68.3%` viol.) |
+| **RL3** (`OOD + Physics`) | High stress ($>250$ kPa) & PI ($>30\%$) + sweeps | Cuts $G/G_{\max}$ stress inversions from `44.3%` (`GPR`) to `18.6%` with `0.00%` strain violations |
+| **RL4** (`External R3-LAB`) | Zero-duplicate multi-archive & apparatus transfer | `PoliTO RC` ($D = 0.6665$), `CDSDSS` ($D = 0.8238$), `Clean Gaudiosi` ($G/G_{\max} = 0.9255$ vs. dup `0.9871`) |
+| **RL5** (`Operational Scope`) | Field-coupling $G_0$ & UQ boundary disclosure | Explicit $G_{0,\mathrm{lab}}/G_{0,\mathrm{field}} = 0.359$ attenuation disclosure + frozen conformal UQ bounds (`0.00%` monotone viol.) |
 
 ## 3. Bozorgzadeh & Feng (2024) Three-Phase Geotechnical Evaluation Structure
 - **Phase I — Site-Grouped Data-Efficiency & Internal Validation:** `55-Site LOSO` (`R2`), `5x3` nested site-CV (`G2`), and `10`-seed site-count learning curves ($K = 5\text{–}45$ sites, `Exp I`: at $K=5$ external `PoliTO RC` $D$, `CatBoost-PhysRes-TotalIso` $R^2 = 0.637 \pm 0.059$ vs. `GPR` $0.533 \pm 0.081$).
@@ -40,7 +40,7 @@
 | **Q10** | Train-Test Split | Is out-of-distribution stress & plasticity generalization audited separately from interpolated CV? | PASS — R3 high stress (>250 kPa) & high PI (>30%): CatBoost-PhysRes-TotalIso R2=0.8532 LOSO, R3 Stress D=0.7991. |
 | **Q11** | Feature Hygiene | Are post-test threshold strains (gamma_l, gamma_v) excluded from pre-test surrogates? | PASS — Excluded: adding (gl, gv) under R0 inflates GPR G R2 to 0.9993 vs clean LOSO 0.7243 (Exp B1). |
 | **Q12** | Feature Hygiene | Is measured laboratory G/Gmax prohibited as an input when predicting Damping? | PASS — Excluded: lab G/Gmax hijacks 49.7% (#1) TreeSHAP and inflates R2 LOSO to 0.8811 (Exps B2 & H1). |
-| **Q13** | Feature Hygiene | Are harmonised external features restricted to jointly measured pre-test index/stress fields? | PASS — External benchmarks use 8 jointly measured COMMON_FEATURES_NO_OCR with explicit OCR/freq prior auditing. |
+| **Q13** | Feature Hygiene | Are harmonised external features restricted to jointly measured pre-test index/stress fields? | PASS — External benchmarks use 6 jointly measured COMMON_FEATURES_NO_OCR with explicit OCR/freq prior auditing. |
 | **Q14** | Model Selection | Is hyperparameter/topology tuning nested inside site-grouped inner CV (no test-set selection)? | PASS — 5x3 nested CV eliminates [L1.1] Fold-Hacking optimism (+0.0517 MLP G/Gmax, +0.0154 XGB D; Exp G2). |
 | **Q15** | Model Selection | Are model comparisons tested against leakage-induced rank reversal? | PASS — R0 vs R2 Spearman rho=-0.327 (G/Gmax); Holm-Wilcoxon confirms reversal (p=3.80e-05; Exp F). |
 | **Q16** | Physical Regularization | Are predicted G/Gmax and D curves guaranteed 0.00% strain-monotonic without residual sign traps? | PASS — PhysRes-TotalIso achieves 0.00% curve violations and beats MonoResid on D (p=2.57e-06; zero MAE loss vs Direct p=1.0000). |

@@ -178,9 +178,10 @@ def _build_table1_leakage_ladder(
     lines.extend(
         [
             "\\bottomrule",
-            "\\multicolumn{9}{l}{\\footnotesize Spearman R0 vs.\\ R2 rank correlation (11 ML models): "
-            f"$G/G_{{\\max}}$ $\\rho = {sp_g['rank_biserial_r']:.3f}$ (95\\% CI $[{sp_g['ci_low_pct']:.3f}, {sp_g['ci_high_pct']:.3f}]$, $p = {sp_g['p_value']:.4f}$); "
-            f"$D$ $\\rho = {sp_d['rank_biserial_r']:.3f}$ (95\\% CI $[{sp_d['ci_low_pct']:.3f}, {sp_d['ci_high_pct']:.3f}]$, $p = {sp_d['p_value']:.4f}$).}}",
+            "\\multicolumn{9}{p{0.95\\textwidth}}{\\footnotesize Spearman R0 vs.\\ R2 rank correlation (11 ML models): "
+            f"$G/G_{{\\max}}$ $\\rho = {sp_g['rank_biserial_r']:.3f}$ (95\\% site-bootstrap CI $[{sp_g['ci_low_pct']:.3f}, {sp_g['ci_high_pct']:.3f}]$, 20,000-perm.\\ $p = {sp_g['p_value']:.4f}$); "
+            f"$D$ $\\rho = {sp_d['rank_biserial_r']:.3f}$ (95\\% site-bootstrap CI $[{sp_d['ci_low_pct']:.3f}, {sp_d['ci_high_pct']:.3f}]$, 20,000-perm.\\ $p = {sp_d['p_value']:.4f}$).}} \\\\",
+            "\\multicolumn{9}{p{0.95\\textwidth}}{\\footnotesize Note on R0 monotonicity: row-random R0 splits individual curves across folds prior to PAVA, yielding 85.4\\%--99.4\\% R0 curve violations for \\texttt{MLP-*-PhysRes-TotalIso} (and 4.3\\%--83.5\\% for \\texttt{CatBoost-PhysRes}) despite 0.0\\% violations at R1--R3.}",
             "\\end{tabular}",
             "\\end{table*}",
             "",
@@ -304,7 +305,10 @@ def _build_table3_uq_audit(
         (
             "\\caption{Layer 4 conformal UQ audit across Facciorusso (25 site-disjoint folds; \\texttt{CatBoost-PhysRes-TotalIso} backbone) "
             "and Frozen External PoliTO RC (104 curves). Winkler scores for CQR variants carry paired Holm--Wilcoxon significance stars "
-            "vs.\\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$).}"
+            "vs.\\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$). "
+            "Dagger ($^{\\dagger}$) on PoliTO RC $95\\%$ $G/G_{\\max}$ Scaled CQR (0.3163) indicates that mean curve Winkler improves "
+            "($\\Delta_{\\mathrm{mean}}=-0.0354$) while two-sided Holm--Wilcoxon favors Fixed on curve medians/ranks "
+            "($\\mathrm{median\\_diff}=+0.0335$, $r_{rb}=+0.345$, $p_{\\mathrm{Holm}}=0.0182$).}"
         ),
         "\\label{tab:uq_audit}",
         "\\small",
@@ -358,7 +362,12 @@ def _build_table3_uq_audit(
                     w_str = f"{r_ov['winkler_score']:.4f}"
                     if not p_hit.empty:
                         p_val = float(p_hit["p_holm_family"].iloc[0])
-                        w_str = f"{w_str}{_sig_stars(p_val, '*')}"
+                        r_rb = float(p_hit["rank_biserial_r"].iloc[0])
+                        m_diff = float(p_hit["mean_diff_a_minus_b"].iloc[0])
+                        if p_val < 0.05 and (m_diff * r_rb < 0):
+                            w_str = f"{w_str}$^{{\\dagger}}$"
+                        else:
+                            w_str = f"{w_str}{_sig_stars(p_val, '*')}"
                     lines.append(
                         f"{bench_lbl} {t_s} & {nom_i}\\% & {_tex_escape(p_name)} & {r_ov['picp']:.3f} & "
                         f"{r_ov['mpiw']:.4f} & {w_str} & {_fmt_num(w_ss)} & {_fmt_num(w_lg)} & {ratio:.3f} & {mv:.2f} \\\\"
@@ -461,7 +470,13 @@ def _build_table4_external_genealogy_g0(
             f"{att['mean']:.1f}\\% & {gap['mean']:.1f} & {gf['median']:.1f} / {gl['median']:.1f} MPa & {rat['pct_lab_below_field']:.1f}\\% \\\\"
         )
 
-    lines.extend(["\\bottomrule", "\\end{tabular}", "\\end{table*}", ""])
+    lines.extend([
+        "\\bottomrule",
+        "\\multicolumn{9}{p{0.95\\textwidth}}{\\footnotesize Note: In Panel B, Exact Darendeli (2001) exhibits 9.5\\% (4/42) $D$ violations on Gaudiosi duplicate curves extending to $\\gamma \\approx 7\\%$ because its $(G/G_{\\max})^{0.1} D_{\\mathrm{Masing}}$ factor bends slightly downward at extreme strain.}",
+        "\\end{tabular}",
+        "\\end{table*}",
+        "",
+    ])
     return "\n".join(lines)
 
 
@@ -543,7 +558,7 @@ def _info_sheet_rows() -> tuple[dict[str, Any], list[tuple[str, str, str, str]]]
         ("Q10", "Train-Test Split", "Is out-of-distribution stress & plasticity generalization audited separately from interpolated CV?", f"PASS — R3 high stress (>250 kPa) & high PI (>30%): CatBoost-PhysRes-TotalIso R2={ctx['cb_ti_d']['r2']:.4f} LOSO, R3 Stress D={a2_df[(a2_df['target']=='Damping_Ratio_pct')&(a2_df['model']=='CatBoost-PhysRes-TotalIso')&(a2_df['rung']=='rung3_ood_high_stress')]['r2'].iloc[0]:.4f}."),
         ("Q11", "Feature Hygiene", "Are post-test threshold strains (gamma_l, gamma_v) excluded from pre-test surrogates?", f"PASS — Excluded: adding (gl, gv) under R0 inflates GPR G R2 to {ctx['b1_r0']['r2']:.4f} vs clean LOSO {ctx['b1_clean']['r2']:.4f} (Exp B1)."),
         ("Q12", "Feature Hygiene", "Is measured laboratory G/Gmax prohibited as an input when predicting Damping?", f"PASS — Excluded: lab G/Gmax hijacks {ctx['h1_b2_g']['shap_share_pct']:.1f}% (#1) TreeSHAP and inflates R2 LOSO to {ctx['b2_r2_l2']['r2']:.4f} (Exps B2 & H1)."),
-        ("Q13", "Feature Hygiene", "Are harmonised external features restricted to jointly measured pre-test index/stress fields?", "PASS — External benchmarks use 8 jointly measured COMMON_FEATURES_NO_OCR with explicit OCR/freq prior auditing."),
+        ("Q13", "Feature Hygiene", "Are harmonised external features restricted to jointly measured pre-test index/stress fields?", "PASS — External benchmarks use 6 jointly measured COMMON_FEATURES_NO_OCR with explicit OCR/freq prior auditing."),
         ("Q14", "Model Selection", "Is hyperparameter/topology tuning nested inside site-grouped inner CV (no test-set selection)?", f"PASS — 5x3 nested CV eliminates [L1.1] Fold-Hacking optimism ({ctx['g2_mlp_g']['delta_r2_vs_nested_outer']:+.4f} MLP G/Gmax, {ctx['g2_xgb_d']['delta_r2_vs_nested_outer']:+.4f} XGB D; Exp G2)."),
         ("Q15", "Model Selection", "Are model comparisons tested against leakage-induced rank reversal?", f"PASS — R0 vs R2 Spearman rho={ctx['sp_g']['rank_biserial_r']:.3f} (G/Gmax); Holm-Wilcoxon confirms reversal (p={_fmt_p(float(ctx['p_w_gpr']['p_holm_family']))}; Exp F)."),
         ("Q16", "Physical Regularization", "Are predicted G/Gmax and D curves guaranteed 0.00% strain-monotonic without residual sign traps?", f"PASS — PhysRes-TotalIso achieves 0.00% curve violations and beats MonoResid on D (p={_fmt_p(float(ctx['p_w_cb_ti']['p_holm_family']))}; zero MAE loss vs Direct p={_fmt_p(float(ctx['p_w_direct']['p_holm_family']))})."),
@@ -571,15 +586,15 @@ def _build_rc_ml_model_info_sheet_md(ctx: dict[str, Any], q21: list[tuple[str, s
         f"| **Conformal UQ Calibration** | `95%` $G/G_{{\\max}}$ `Scaled CQR`: `PICP = {ctx['scl_g95']['picp']:.3f}`, sharpness ratio `{ctx['scl_g95']['sharpness_ratio_small_to_large']:.3f}`; `95%` $D$ `Additive CQR`: `PICP = {ctx['add_d95']['picp']:.3f}`, `MPIW = {ctx['add_d95']['mpiw']:.3f}%`; external `PoliTO RC` `95%` $G/G_{{\\max}}$ Winkler `{ctx['puq_scl_g95']['winkler_score']:.4f}` vs Fixed `{ctx['puq_fix_g95']['winkler_score']:.4f}` |",
         f"| **Deployment Boundary (`G0` Gap)** | Normalized $G/G_{{\\max}}$ & $D$ ONLY — paired Ciancimino data ($N = {int(ctx['g0_all']['n_specimens'])}$) show $G_{{0,\\mathrm{{lab}}}}/G_{{0,\\mathrm{{field}}}} = {ctx['g0_all']['mean']:.3f}$ (`median = {ctx['g0_all']['median']:.3f}`, `{ctx['g0_all']['pct_lab_below_field']:.1f}%` lab < field) |",
         "",
-        "## 2. Bhatti et al. (2026) Empirical Validation Readiness Mapping (`R0–R5`)",
+        "## 2. Bhatti et al. (2026) Empirical Validation Readiness Mapping (`RL0–RL5`)",
         "| Readiness Level | Geotechnical Evaluation Scope | Benchmark Metrics (`CatBoost-PhysRes-TotalIso` vs. Leaked / Black-Box Failure Mode) |",
         "| --- | --- | --- |",
-        f"| **R0** (`Leaked`) | Row-random point split (curve leakage) | `GPR` $G/G_{{\\max}}$ $R^2 = {ctx['gpr_g']['r2_rung0']:.3f}$ (#1) vs. R2 LOSO `{ctx['gpr_g']['r2_rung2']:.3f}` (#11); `[L2]` thresholds inflate `GPR` $G$ to `{ctx['b1_r0']['r2']:.4f}` |",
-        f"| **R1** (`Specimen-GKF`) | Specimen-grouped 5-fold CV | `CatBoost-PhysRes-TotalIso`: $D$ $R^2 = {ctx['cb_ti_d_r1']['r2']:.4f}$ (`0.00%` viol.) vs. `CatBoost-PhysRes` `{ctx['cb_mr_d_r1']['r2']:.4f}` |",
-        f"| **R2** (`55-Site LOSO`) | Site/borehole-disjoint internal CV | `CatBoost-PhysRes-TotalIso`: $G/G_{{\\max}}$ $R^2 = {ctx['cb_ti_g']['r2']:.4f}$, $D = {ctx['cb_ti_d']['r2']:.4f}$ vs. `MLP-Deep` `0.7709` (`68.3%` viol.) |",
-        f"| **R3** (`OOD + Physics`) | High stress ($>250$ kPa) & PI ($>30\\%$) + sweeps | Cuts $G/G_{{\\max}}$ stress inversions from `{ctx['h2_gpr_g']['stress_pair_violation_pct']:.1f}%` (`GPR`) to `{ctx['h2_cb_ti_g']['stress_pair_violation_pct']:.1f}%` with `0.00%` strain violations |",
-        f"| **R4** (`External R3-LAB`) | Zero-duplicate multi-archive & apparatus transfer | `PoliTO RC` ($D = {ctx['pol_ti_d']['r2']:.4f}$), `CDSDSS` ($D = {ctx['cd_ti_d']['r2']:.4f}$), `Clean Gaudiosi` ($G/G_{{\\max}} = {ctx['gau_cln_g']['r2']:.4f}$ vs. dup `{ctx['xgb_dup_g']['r2']:.4f}`) |",
-        f"| **R5** (`Operational Scope`) | Field-coupling $G_0$ & UQ boundary disclosure | Explicit $G_{{0,\\mathrm{{lab}}}}/G_{{0,\\mathrm{{field}}}} = {ctx['g0_all']['mean']:.3f}$ attenuation disclosure + frozen conformal UQ bounds (`0.00%` monotone viol.) |",
+        f"| **RL0** (`Leaked`) | Row-random point split (curve leakage) | `GPR` $G/G_{{\\max}}$ $R^2 = {ctx['gpr_g']['r2_rung0']:.3f}$ (#1) vs. R2 LOSO `{ctx['gpr_g']['r2_rung2']:.3f}` (#11); `[L2]` thresholds inflate `GPR` $G$ to `{ctx['b1_r0']['r2']:.4f}` |",
+        f"| **RL1** (`Specimen-GKF`) | Specimen-grouped 5-fold CV | `CatBoost-PhysRes-TotalIso`: $D$ $R^2 = {ctx['cb_ti_d_r1']['r2']:.4f}$ (`0.00%` viol.) vs. `CatBoost-PhysRes` `{ctx['cb_mr_d_r1']['r2']:.4f}` |",
+        f"| **RL2** (`55-Site LOSO`) | Site/borehole-disjoint internal CV | `CatBoost-PhysRes-TotalIso`: $G/G_{{\\max}}$ $R^2 = {ctx['cb_ti_g']['r2']:.4f}$, $D = {ctx['cb_ti_d']['r2']:.4f}$ vs. `MLP-Deep` `0.7709` (`68.3%` viol.) |",
+        f"| **RL3** (`OOD + Physics`) | High stress ($>250$ kPa) & PI ($>30\\%$) + sweeps | Cuts $G/G_{{\\max}}$ stress inversions from `{ctx['h2_gpr_g']['stress_pair_violation_pct']:.1f}%` (`GPR`) to `{ctx['h2_cb_ti_g']['stress_pair_violation_pct']:.1f}%` with `0.00%` strain violations |",
+        f"| **RL4** (`External R3-LAB`) | Zero-duplicate multi-archive & apparatus transfer | `PoliTO RC` ($D = {ctx['pol_ti_d']['r2']:.4f}$), `CDSDSS` ($D = {ctx['cd_ti_d']['r2']:.4f}$), `Clean Gaudiosi` ($G/G_{{\\max}} = {ctx['gau_cln_g']['r2']:.4f}$ vs. dup `{ctx['xgb_dup_g']['r2']:.4f}`) |",
+        f"| **RL5** (`Operational Scope`) | Field-coupling $G_0$ & UQ boundary disclosure | Explicit $G_{{0,\\mathrm{{lab}}}}/G_{{0,\\mathrm{{field}}}} = {ctx['g0_all']['mean']:.3f}$ attenuation disclosure + frozen conformal UQ bounds (`0.00%` monotone viol.) |",
         "",
         "## 3. Bozorgzadeh & Feng (2024) Three-Phase Geotechnical Evaluation Structure",
         f"- **Phase I — Site-Grouped Data-Efficiency & Internal Validation:** `55-Site LOSO` (`R2`), `5x3` nested site-CV (`G2`), and `10`-seed site-count learning curves ($K = 5\\text{{–}}45$ sites, `Exp I`: at $K=5$ external `PoliTO RC` $D$, `CatBoost-PhysRes-TotalIso` $R^2 = {ctx['i_k5_ti']['r2_mean']:.3f} \\pm {ctx['i_k5_ti']['r2_std']:.3f}$ vs. `GPR` ${ctx['i_k5_gpr']['r2_mean']:.3f} \\pm {ctx['i_k5_gpr']['r2_std']:.3f}$).",

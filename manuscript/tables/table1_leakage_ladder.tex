@@ -41,6 +41,7 @@ $D$ (\%) & MLP-Deep (64,32) & 0.936 & -- & 0.849 & 0.771 & -- & -5.554 & 68.3 \\
 $D$ (\%) & MLP-Shallow-PhysRes-TotalIso & 0.887 & -- & 0.867 & 0.832 & -- & -1.206 & 0.0 \\
 $D$ (\%) & MLP-Deep-PhysRes-TotalIso & 0.938 & -- & 0.845 & 0.753 & -- & -1.677 & 0.0 \\
 \bottomrule
-\multicolumn{9}{l}{\footnotesize Spearman R0 vs.\ R2 rank correlation (11 ML models): $G/G_{\max}$ $\rho = -0.327$ (95\% CI $[-0.582, -0.027]$, $p = 0.3292$); $D$ $\rho = 0.309$ (95\% CI $[0.064, 0.455]$, $p = 0.3572$).}
+\multicolumn{9}{p{0.95\textwidth}}{\footnotesize Spearman R0 vs.\ R2 rank correlation (11 ML models): $G/G_{\max}$ $\rho = -0.327$ (95\% site-bootstrap CI $[-0.582, -0.027]$, 20,000-perm.\ $p = 0.3292$); $D$ $\rho = 0.309$ (95\% site-bootstrap CI $[0.064, 0.455]$, 20,000-perm.\ $p = 0.3572$).} \\
+\multicolumn{9}{p{0.95\textwidth}}{\footnotesize Note on R0 monotonicity: row-random R0 splits individual curves across folds prior to PAVA, yielding 85.4\%--99.4\% R0 curve violations for \texttt{MLP-*-PhysRes-TotalIso} (and 4.3\%--83.5\% for \texttt{CatBoost-PhysRes}) despite 0.0\% violations at R1--R3.}
 \end{tabular}
 \end{table*}
