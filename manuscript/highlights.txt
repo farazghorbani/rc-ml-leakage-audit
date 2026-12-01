@@ -1,0 +1,5 @@
+Row-split leakage reverses cyclic-soil ML ranks (GPR #1 at R0 drops to #11 LOSO).
+Post-test proxies mask failure and hijack up to 49.7% of damping TreeSHAP share.
+Total-curve isotonic physics removes strain violations without harming damping MAE.
+Site-disjoint CQR sharpens small-strain G/Gmax width 3.5x and aids lab transfer.
+Cross-archive duplicates (52 pairs) inflate R2; G0,lab averages 0.359x G0,field.

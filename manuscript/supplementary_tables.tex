@@ -8,6 +8,9 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{xcolor}
+\usepackage{caption}
+\captionsetup[table]{labelformat=empty}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \setlength{\tabcolsep}{2.2pt}
@@ -25,8 +28,8 @@
 \section*{Supplementary Table S1: Raw Data Provenance}
 \addcontentsline{toc}{section}{Supplementary Table S1: Raw Data Provenance}
 
-\begin{tiny}
-\begin{longtable}{lllrp{5.5cm}}
+\begin{scriptsize}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{7.8cm}rp{5.5cm}}
 \caption{Supplementary Table S1: Raw archive integrity manifest with exact byte sizes and SHA-256 digests.} \label{tab:S1} \\
 \toprule
 Dataset Key & Filename & Relative Path & Size (bytes) & SHA-256 Digest \\
@@ -42,12 +45,12 @@ Dataset Key & Filename & Relative Path & Size (bytes) & SHA-256 Digest \\
 \endfoot
 \bottomrule
 \endlastfoot
-facciorusso\_csv & \texttt{italian\_clays\_cleaned.csv} & \texttt{data/facciorusso/italian\_clays\_cleaned.csv} & 369,423 & \texttt{f717fef72b2c9b64472563627673449e} \texttt{3bc212634427ce56c81bcded2622f05c} \\
-facciorusso\_xlsx & \texttt{Italian\_Clays\_Archive.xlsx} & \texttt{data/facciorusso/Italian\_Clays\_Archive.xlsx} & 49,985,170 & \texttt{df9402610d3fba7f03ec8f50b19e625e} \texttt{1df468076f76a90fc4755a4bf94024d4} \\
-ciancimino\_mat & \texttt{Database\_Cianciminoetal2022.mat} & \texttt{data/ciancimino/Database\_Cianciminoetal2022.mat} & 141,706 & \texttt{a9a351dca206f778449aba134c1a15a9} \texttt{06bd4a783648976794cb4819de08dd24} \\
-gaudiosi\_zip & \texttt{MS\_STUDIES\_G\_G0\_AND\_D\_CURVES\_WITH\_EG-UNIT\_ver3.zip} & \texttt{data/gaudiosi/MS\_STUDIES\_G\_G0\_AND\_D\_CURVES\_WITH\_EG-UNIT\_ver3.zip} & 619,490 & \texttt{2f6412963345ac7a59f13e60b65c8342} \texttt{6e31190e173f766444992250e415a278} \\
+facciorusso\_csv & \path{italian_clays_cleaned.csv} & \path{data/facciorusso/italian_clays_cleaned.csv} & 369,423 & \texttt{f717fef72b2c9b64472563627673449e} \texttt{3bc212634427ce56c81bcded2622f05c} \\
+facciorusso\_xlsx & \path{Italian_Clays_Archive.xlsx} & \path{data/facciorusso/Italian_Clays_Archive.xlsx} & 49,985,170 & \texttt{df9402610d3fba7f03ec8f50b19e625e} \texttt{1df468076f76a90fc4755a4bf94024d4} \\
+ciancimino\_mat & \path{Database_Cianciminoetal2022.mat} & \path{data/ciancimino/Database_Cianciminoetal2022.mat} & 141,706 & \texttt{a9a351dca206f778449aba134c1a15a9} \texttt{06bd4a783648976794cb4819de08dd24} \\
+gaudiosi\_zip & \path{MS_STUDIES_G_G0_AND_D_CURVES_WITH_EG-UNIT_ver3.zip} & \path{data/gaudiosi/MS_STUDIES_G_G0_AND_D_CURVES_WITH_EG-UNIT_ver3.zip} & 619,490 & \texttt{2f6412963345ac7a59f13e60b65c8342} \texttt{6e31190e173f766444992250e415a278} \\
 \end{longtable}
-\end{tiny}
+\end{scriptsize}
 \clearpage
 
 \section*{Supplementary Table S2: Cross-Database Duplicate Registry}

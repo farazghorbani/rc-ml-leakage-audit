@@ -1,4 +1,6 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[preprint,12pt,review,number,sort&compress]{elsarticle}
+
+\journal{Soil Dynamics and Earthquake Engineering}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -7,38 +9,48 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
-\usepackage{graphicx}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
+\usepackage{lineno}
+\usepackage{url}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \graphicspath{{../results/figures/}}
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.08}
 
-\title{\textbf{Multi-Layer Leakage Auditing, Physics-Guided Monotonicity, and Site-Disjoint Conformal Uncertainty for Laboratory Cyclic Soil Surrogates}}
-
-\author{
-  [Author Name]$^{1,*}$ \and [Author Name]$^{2}$ \\
-  \small $^{1}$[Affiliation Placeholder 1] \\
-  \small $^{2}$[Affiliation Placeholder 2] \\
-  \small $^{*}$Corresponding author: \texttt{[corresponding.author@institution.edu]}
-}
-\date{}
-
 \begin{document}
 
-\maketitle
+\begin{frontmatter}
+
+\title{Multi-Layer Leakage Auditing, Physics-Guided Monotonicity, and Site-Disjoint Conformal Uncertainty for Laboratory Cyclic Soil Surrogates}
+
+\author[inst1]{Author 1\corref{cor1}}
+\ead{corresponding.author@institution.edu}
+\cortext[cor1]{Corresponding author.}
+\author[inst1]{Author 2}
+
+\affiliation[inst1]{organization={Department of Civil Engineering, Sharif University of Technology}, city={Tehran}, country={Iran}}
 
 \input{sections/abstract}
 
-\vspace{0.4em}
-\noindent\textbf{Keywords:} Resonant column testing; Shear modulus reduction; Material damping ratio; Isotonic regression; TreeSHAP attribution; Database genealogy.
+\begin{highlights}
+\begin{itemize}
+    \item Row-split leakage reverses cyclic-soil ML ranks (GPR \#1 at R0 drops to \#11 LOSO).
+    \item Post-test proxies mask failure and hijack up to 49.7\% of damping TreeSHAP share.
+    \item Total-curve isotonic physics removes strain violations without harming damping MAE.
+    \item Site-disjoint CQR sharpens small-strain $G/G_{\max}$ width $3.5\times$ and aids lab transfer.
+    \item Cross-archive duplicates (52 pairs) inflate $R^2$; $G_{0,\mathrm{lab}}$ averages $0.359\times$ $G_{0,\mathrm{field}}$.
+\end{itemize}
+\end{highlights}
 
-\vspace{0.4em}
-\input{sections/highlights}
+\begin{keyword}
+Resonant column testing \sep Shear modulus reduction \sep Material damping ratio \sep Isotonic regression \sep TreeSHAP attribution \sep Database genealogy
+\end{keyword}
 
-\clearpage
+\end{frontmatter}
+
+\linenumbers
+
 \input{sections/introduction}
 \input{sections/methods}
 \input{sections/results}
@@ -198,8 +210,19 @@ H2 Sweep ($D$) & Ensemble-PhysRes-TotalIso & StressViol: 17.9\% & LowStress($\le
 \section*{Supplementary Material}
 Complete unabridged supplementary tables (Supplementary Tables~S1--S9, covering SHA-256 raw archive digests, the 52-pair cross-archive duplicate registry, full R0--R3 regression and monotonicity metrics, cluster-bootstrap CIs and pairwise Holm--Wilcoxon tests, Layer~1 neural/selection/preprocessing grids, Layer~2 proxy/backfill/TreeSHAP tables, strain-stratified conformal UQ tables, external \texttt{Exact-OCR}/$0.25\text{ Hz}$ sensitivity and Facciorusso-only Gaudiosi slices, and 10-seed site learning curves alongside confining-pressure sweep metrics) are provided in the accompanying Supplementary Material.
 
+\section*{CRediT authorship contribution statement}
+\textbf{Author 1:} Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing -- original draft, Visualization. \textbf{Author 2:} Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+All three harmonized raw laboratory databases (Facciorusso, 2021; Ciancimino et al., 2023; Gaudiosi et al., 2023) are publicly available through their respective published repositories. The complete deterministic audit pipeline (\texttt{RANDOM\_SEED = 42}), cross-database deduplication registry, and figure/table generation scripts are available at \url{https://github.com/farazghorbani/rc-ml-leakage-audit}.
+
+% Add funding/acknowledgments if applicable
+
 \clearpage
-\bibliographystyle{unsrtnat}
+\bibliographystyle{elsarticle-num}
 \bibliography{references}
 
 \end{document}
