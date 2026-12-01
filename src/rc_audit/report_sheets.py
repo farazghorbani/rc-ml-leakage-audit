@@ -103,7 +103,7 @@ def _build_table1_leakage_ladder(
 
     lines = [
         "% Auto-generated strictly from verified Phase 1-3 CSVs (seed=42).",
-        "% Requires \\usepackage{booktabs,amsmath,amssymb}",
+        "% Requires \\usepackage{booktabs,amsmath,amssymb,graphicx}",
         "\\begin{table*}[htbp]",
         "\\centering",
         (
@@ -115,6 +115,7 @@ def _build_table1_leakage_ladder(
         ),
         "\\label{tab:leakage_ladder}",
         "\\small",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{llccccccc}",
         "\\toprule",
         "Target & Model & R0 $R^2$ [95\\% BCa CI] & Rk(R0) & R1 $R^2$ & R2 LOSO $R^2$ [95\\% BCa CI] & Rk(R2) / Sig. & R3 Stress $R^2$ & R2 Viol.(\\%) \\\\",
@@ -182,7 +183,8 @@ def _build_table1_leakage_ladder(
             f"$G/G_{{\\max}}$ $\\rho = {sp_g['rank_biserial_r']:.3f}$ (95\\% site-bootstrap CI $[{sp_g['ci_low_pct']:.3f}, {sp_g['ci_high_pct']:.3f}]$, 20,000-perm.\\ $p = {sp_g['p_value']:.4f}$); "
             f"$D$ $\\rho = {sp_d['rank_biserial_r']:.3f}$ (95\\% site-bootstrap CI $[{sp_d['ci_low_pct']:.3f}, {sp_d['ci_high_pct']:.3f}]$, 20,000-perm.\\ $p = {sp_d['p_value']:.4f}$).}} \\\\",
             "\\multicolumn{9}{p{0.95\\textwidth}}{\\footnotesize Note on R0 monotonicity: row-random R0 splits individual curves across folds prior to PAVA, yielding 85.4\\%--99.4\\% R0 curve violations for \\texttt{MLP-*-PhysRes-TotalIso} (and 4.3\\%--83.5\\% for \\texttt{CatBoost-PhysRes}) despite 0.0\\% violations at R1--R3.}",
-            "\\end{tabular}",
+            "\\end{tabular}%",
+            "}",
             "\\end{table*}",
             "",
         ]
@@ -200,7 +202,7 @@ def _build_table2_l1_l2_audit(
     """Build Table 2: Experiments B1, B2, C, G2 [L1.1], and G3 [L1.2]."""
     lines = [
         "% Auto-generated strictly from verified Phase 1-3 CSVs (seed=42).",
-        "% Requires \\usepackage{booktabs,amsmath,amssymb}",
+        "% Requires \\usepackage{booktabs,amsmath,amssymb,graphicx}",
         "\\begin{table*}[htbp]",
         "\\centering",
         (
@@ -210,6 +212,7 @@ def _build_table2_l1_l2_audit(
         ),
         "\\label{tab:l1_l2_audit}",
         "\\small",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{llccccc}",
         "\\toprule",
         "Layer / Exp & Target & Model / Condition & Clean Baseline $R^2$ & Leaked / Alt $R^2$ & $\\Delta R^2$ / MAE & Curve Viol.(\\%) \\\\",
@@ -224,11 +227,11 @@ def _build_table2_l1_l2_audit(
             glb = sub[sub["protocol"].str.contains("Global-Best")].iloc[0]
             pfb = sub[sub["protocol"].str.contains("Per-Fold Best")].iloc[0]
             lines.append(
-                f"[L1.1] G2 & {t_s} & {_tex_escape(fam)} (Global-Best 1/24 vs.\\ 5x3 Nested) & "
+                f"{{}}[L1.1] G2 & {t_s} & {_tex_escape(fam)} (Global-Best 1/24 vs.\\ 5x3 Nested) & "
                 f"{nst['r2']:.4f} & {glb['r2']:.4f} & {glb['delta_r2_vs_nested_outer']:+.4f} & -- \\\\"
             )
             lines.append(
-                f"[L1.1] G2 & {t_s} & {_tex_escape(fam)} (Per-Fold Hack vs.\\ 5x3 Nested) & "
+                f"{{}}[L1.1] G2 & {t_s} & {_tex_escape(fam)} (Per-Fold Hack vs.\\ 5x3 Nested) & "
                 f"{nst['r2']:.4f} & {pfb['r2']:.4f} & {pfb['delta_r2_vs_nested_outer']:+.4f} & -- \\\\"
             )
     lines.append("\\midrule")
@@ -247,7 +250,7 @@ def _build_table2_l1_l2_audit(
         t_s = "$G/G_{\\max}$" if r["target"] == "G_Gmax" else "$D$ (\\%)"
         clean_r2 = float(r["r2"] - r["delta_r2_leaked_minus_clean"])
         lines.append(
-            f"[L1.2] G3 & {t_s} & {_tex_escape(r['model'])} / {_tex_escape(r['preprocessor'])} ({_tex_escape(r['regime'])}) & "
+            f"{{}}[L1.2] G3 & {t_s} & {_tex_escape(r['model'])} / {_tex_escape(r['preprocessor'])} ({_tex_escape(r['regime'])}) & "
             f"{clean_r2:.4f} & {r['r2']:.4f} & {r['delta_r2_leaked_minus_clean']:+.4f} & {r['mono_curve_violation_pct']:.1f} \\\\"
         )
     lines.append("\\midrule")
@@ -259,7 +262,7 @@ def _build_table2_l1_l2_audit(
                 cln = b1_df[(b1_df["target"] == target_col) & (b1_df["regime"] == reg_key) & (b1_df["model"] == m_name) & (b1_df["feature_set"] == "pretest_only")].iloc[0]
                 l2 = b1_df[(b1_df["target"] == target_col) & (b1_df["regime"] == reg_key) & (b1_df["model"] == m_name) & (b1_df["feature_set"] == "with_posttest_thresholds_L2")].iloc[0]
                 lines.append(
-                    f"[L2] B1 & {t_s} & {_tex_escape(m_name)} (+$\\gamma_l,\\gamma_v$, {reg_lbl}) & "
+                    f"{{}}[L2] B1 & {t_s} & {_tex_escape(m_name)} (+$\\gamma_l,\\gamma_v$, {reg_lbl}) & "
                     f"{cln['r2']:.4f} & {l2['r2']:.4f} & {l2['r2'] - cln['r2']:+.4f} & {l2['mono_curve_violation_pct']:.1f} \\\\"
                 )
     for reg_key, reg_lbl in [("rung0_row_random", "R0"), ("rung2_site_loso", "R2 LOSO")]:
@@ -267,7 +270,7 @@ def _build_table2_l1_l2_audit(
             cln = b2_df[(b2_df["regime"] == reg_key) & (b2_df["model"] == m_name) & (b2_df["feature_set"] == "pretest_only")].iloc[0]
             l2 = b2_df[(b2_df["regime"] == reg_key) & (b2_df["model"] == m_name) & (b2_df["feature_set"] == "with_lab_GGmax_L2")].iloc[0]
             lines.append(
-                f"[L2] B2 & $D$ (\\%) & {_tex_escape(m_name)} (+lab $G/G_{{\\max}}$, {reg_lbl}) & "
+                f"{{}}[L2] B2 & $D$ (\\%) & {_tex_escape(m_name)} (+lab $G/G_{{\\max}}$, {reg_lbl}) & "
                 f"{cln['r2']:.4f} & {l2['r2']:.4f} & {l2['r2'] - cln['r2']:+.4f} & {l2['mono_curve_violation_pct']:.1f} \\\\"
             )
     lines.append("\\midrule")
@@ -282,11 +285,11 @@ def _build_table2_l1_l2_audit(
             m_tr = c_df[(c_df["regime"] == "rung2_site_loso") & (c_df["eval_slice"] == sl_key) & (c_df["model"] == m_name) & (c_df["train_set"] == "measured_only_2673")].iloc[0]
             a_tr = c_df[(c_df["regime"] == "rung2_site_loso") & (c_df["eval_slice"] == sl_key) & (c_df["model"] == m_name) & (c_df["train_set"] == "all_2863")].iloc[0]
             lines.append(
-                f"[L2] C & $D$ ({sl_lbl}) & {_tex_escape(m_name)} (Meas.\\ vs.\\ Incl.\\ Backfill) & "
+                f"{{}}[L2] C & $D$ ({sl_lbl}) & {_tex_escape(m_name)} (Meas.\\ vs.\\ Incl.\\ Backfill) & "
                 f"{m_tr['r2']:.4f} & {a_tr['r2']:.4f} & MAE: {m_tr['mae']:.3f}/{a_tr['mae']:.3f} & {m_tr['mono_curve_violation_pct']:.1f} \\\\"
             )
 
-    lines.extend(["\\bottomrule", "\\end{tabular}", "\\end{table*}", ""])
+    lines.extend(["\\bottomrule", "\\end{tabular}%", "}", "\\end{table*}", ""])
     return "\n".join(lines)
 
 
@@ -299,7 +302,7 @@ def _build_table3_uq_audit(
     w_uq = tests_df[tests_df["test_family"] == "uq_winkler_cqr_vs_fixed"]
     lines = [
         "% Auto-generated strictly from verified Phase 2-3 CSVs (seed=42).",
-        "% Requires \\usepackage{booktabs,amsmath,amssymb}",
+        "% Requires \\usepackage{booktabs,amsmath,amssymb,graphicx}",
         "\\begin{table*}[htbp]",
         "\\centering",
         (
@@ -308,10 +311,11 @@ def _build_table3_uq_audit(
             "vs.\\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$). "
             "Dagger ($^{\\dagger}$) on PoliTO RC $95\\%$ $G/G_{\\max}$ Scaled CQR (0.3163) indicates that mean curve Winkler improves "
             "($\\Delta_{\\mathrm{mean}}=-0.0354$) while two-sided Holm--Wilcoxon favors Fixed on curve medians/ranks "
-            "($\\mathrm{median\\_diff}=+0.0335$, $r_{rb}=+0.345$, $p_{\\mathrm{Holm}}=0.0182$).}"
+            "(median difference $=+0.0335$, $r_{rb}=+0.345$, $p_{\\mathrm{Holm}}=0.0182$).}"
         ),
         "\\label{tab:uq_audit}",
         "\\small",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{llcccccccc}",
         "\\toprule",
         "Benchmark / Target & Nom. & Protocol & PICP & MPIW & Winkler & Small($<10^{-3}\\%$) & Large($\\ge 10^{-1}\\%$) & Ratio(S/L) & Viol.(\\%) \\\\",
@@ -374,7 +378,7 @@ def _build_table3_uq_audit(
                     )
         lines.append("\\midrule")
     lines[-1] = "\\bottomrule"
-    lines.extend(["\\end{tabular}", "\\end{table*}", ""])
+    lines.extend(["\\end{tabular}%", "}", "\\end{table*}", ""])
     return "\n".join(lines)
 
 
@@ -386,7 +390,7 @@ def _build_table4_external_genealogy_g0(
     """Build Table 4: Ciancimino R3-LAB (RC/CDSDSS/D_method) + Gaudiosi 395-curve Genealogy + G0 Gap."""
     lines = [
         "% Auto-generated strictly from verified Phase 1-2 CSVs (seed=42).",
-        "% Requires \\usepackage{booktabs,amsmath,amssymb}",
+        "% Requires \\usepackage{booktabs,amsmath,amssymb,graphicx}",
         "\\begin{table*}[htbp]",
         "\\centering",
         (
@@ -396,6 +400,7 @@ def _build_table4_external_genealogy_g0(
         ),
         "\\label{tab:external_r3lab_genealogy_g0}",
         "\\small",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{llccccccc}",
         "\\toprule",
         "\\multicolumn{9}{l}{\\textbf{Panel A: Frozen External R3-LAB Generalization ($R^2$) on Clean Ciancimino (2023)}} \\\\",
@@ -473,7 +478,8 @@ def _build_table4_external_genealogy_g0(
     lines.extend([
         "\\bottomrule",
         "\\multicolumn{9}{p{0.95\\textwidth}}{\\footnotesize Note: In Panel B, Exact Darendeli (2001) exhibits 9.5\\% (4/42) $D$ violations on Gaudiosi duplicate curves extending to $\\gamma \\approx 7\\%$ because its $(G/G_{\\max})^{0.1} D_{\\mathrm{Masing}}$ factor bends slightly downward at extreme strain.}",
-        "\\end{tabular}",
+        "\\end{tabular}%",
+        "}",
         "\\end{table*}",
         "",
     ])

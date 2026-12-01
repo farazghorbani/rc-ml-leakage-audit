@@ -10,7 +10,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.2pt}
 \renewcommand{\arraystretch}{1.05}
 
 \title{\textbf{Supplementary Tables S1--S9: Multi-Layer Leakage Auditing, Physics-Guided Monotonicity, and Site-Disjoint Conformal Uncertainty for Laboratory Cyclic Soil Surrogates}}
@@ -25,8 +25,8 @@
 \section*{Supplementary Table S1: Raw Data Provenance}
 \addcontentsline{toc}{section}{Supplementary Table S1: Raw Data Provenance}
 
-\begin{scriptsize}
-\begin{longtable}{lllrp{5.8cm}}
+\begin{tiny}
+\begin{longtable}{lllrp{5.5cm}}
 \caption{Supplementary Table S1: Raw archive integrity manifest with exact byte sizes and SHA-256 digests.} \label{tab:S1} \\
 \toprule
 Dataset Key & Filename & Relative Path & Size (bytes) & SHA-256 Digest \\
@@ -47,7 +47,7 @@ facciorusso\_xlsx & \texttt{Italian\_Clays\_Archive.xlsx} & \texttt{data/faccior
 ciancimino\_mat & \texttt{Database\_Cianciminoetal2022.mat} & \texttt{data/ciancimino/Database\_Cianciminoetal2022.mat} & 141,706 & \texttt{a9a351dca206f778449aba134c1a15a9} \texttt{06bd4a783648976794cb4819de08dd24} \\
 gaudiosi\_zip & \texttt{MS\_STUDIES\_G\_G0\_AND\_D\_CURVES\_WITH\_EG-UNIT\_ver3.zip} & \texttt{data/gaudiosi/MS\_STUDIES\_G\_G0\_AND\_D\_CURVES\_WITH\_EG-UNIT\_ver3.zip} & 619,490 & \texttt{2f6412963345ac7a59f13e60b65c8342} \texttt{6e31190e173f766444992250e415a278} \\
 \end{longtable}
-\end{scriptsize}
+\end{tiny}
 \clearpage
 
 \section*{Supplementary Table S2: Cross-Database Duplicate Registry}
@@ -470,7 +470,7 @@ $G/G_{\max}$ & GPR & 0.9980 & 1 & 0.9518 & 0.9455 & 11 & 0.5911 & 0.8078 & +0.05
 \clearpage
 
 \begin{scriptsize}
-\begin{longtable}{lllllrrccr}
+\begin{longtable}{lllp{4.6cm}lrrccr}
 \caption{Supplementary Table S4B: Complete 2,000-resample cluster-bootstrap 95\% percentile and BCa confidence intervals (Experiment F).} \label{tab:S4b} \\
 \toprule
 Benchmark & Regime & Target & Model / Protocol & Metric & Point Est. & Boot SE & 95\% Pct CI & 95\% BCa CI & Clusters \\
@@ -1755,7 +1755,7 @@ $D$ (\%) & 68\% & Frozen Site-Disjoint Scaled CQR & >=1e-1\% & 164 & 0.445 & 5.7
 \addcontentsline{toc}{section}{Supplementary Table S8: Complete External R3-LAB and Gaudiosi Genealogy}
 
 \begin{scriptsize}
-\begin{longtable}{lllllrrrrcc}
+\begin{longtable}{p{4.5cm}llllrrrrcc}
 \caption{Supplementary Table S8A: Complete Experiment E external Ciancimino (2023) generalization including Exact-OCR and $f=0.25\text{ Hz}$ sensitivity strata (182 rows).} \label{tab:S8a} \\
 \toprule
 Subgroup & OCR Regime & Freq. & Target & Model & $R^2$ & MAE & RMSE & Curve Viol.(\%) & Curves & Pts \\
@@ -1958,7 +1958,7 @@ UniRoma1 CDSDSS Measured-OCR Curves (Exact OCR) & Exact-OCR Subset & 1.0 Hz (tra
 \clearpage
 
 \begin{scriptsize}
-\begin{longtable}{llllrrrrrr}
+\begin{longtable}{lp{4.8cm}llrrrrrr}
 \caption{Supplementary Table S8B: Complete Experiment E Gaudiosi (2023) genealogy impact across Facciorusso (164) and pooled Fac+Cian FG (395) training (118 rows).} \label{tab:S8b} \\
 \toprule
 Train Archive & Subgroup & Target & Model & $R^2$ & Clean FG $R^2$ & $\Delta R^2_{\mathrm{dup}}$ & MAE & Curve Viol.(\%) & Curves \\

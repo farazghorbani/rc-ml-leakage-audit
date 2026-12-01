@@ -1,10 +1,11 @@
 % Auto-generated strictly from verified Phase 2-3 CSVs (seed=42).
-% Requires \usepackage{booktabs,amsmath,amssymb}
+% Requires \usepackage{booktabs,amsmath,amssymb,graphicx}
 \begin{table*}[htbp]
 \centering
-\caption{Layer 4 conformal UQ audit across Facciorusso (25 site-disjoint folds; \texttt{CatBoost-PhysRes-TotalIso} backbone) and Frozen External PoliTO RC (104 curves). Winkler scores for CQR variants carry paired Holm--Wilcoxon significance stars vs.\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$). Dagger ($^{\dagger}$) on PoliTO RC $95\%$ $G/G_{\max}$ Scaled CQR (0.3163) indicates that mean curve Winkler improves ($\Delta_{\mathrm{mean}}=-0.0354$) while two-sided Holm--Wilcoxon favors Fixed on curve medians/ranks ($\mathrm{median\_diff}=+0.0335$, $r_{rb}=+0.345$, $p_{\mathrm{Holm}}=0.0182$).}
+\caption{Layer 4 conformal UQ audit across Facciorusso (25 site-disjoint folds; \texttt{CatBoost-PhysRes-TotalIso} backbone) and Frozen External PoliTO RC (104 curves). Winkler scores for CQR variants carry paired Holm--Wilcoxon significance stars vs.\ Site-Disjoint Homoscedastic Fixed Conformal ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$). Dagger ($^{\dagger}$) on PoliTO RC $95\%$ $G/G_{\max}$ Scaled CQR (0.3163) indicates that mean curve Winkler improves ($\Delta_{\mathrm{mean}}=-0.0354$) while two-sided Holm--Wilcoxon favors Fixed on curve medians/ranks (median difference $=+0.0335$, $r_{rb}=+0.345$, $p_{\mathrm{Holm}}=0.0182$).}
 \label{tab:uq_audit}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccccccc}
 \toprule
 Benchmark / Target & Nom. & Protocol & PICP & MPIW & Winkler & Small($<10^{-3}\%$) & Large($\ge 10^{-1}\%$) & Ratio(S/L) & Viol.(\%) \\
@@ -47,5 +48,6 @@ PoliTO RC Ext.\ (104) $D$ (\%) & 68\% & Frozen Site-Disjoint Fixed Conformal & 0
 PoliTO RC Ext.\ (104) $D$ (\%) & 68\% & Frozen Site-Disjoint Additive CQR & 0.477 & 2.1579 & 8.9760$^{\mathrm{n.s.}}$ & 1.7093 & 3.5182 & 0.486 & 0.00 \\
 PoliTO RC Ext.\ (104) $D$ (\%) & 68\% & Frozen Site-Disjoint Scaled CQR & 0.504 & 2.6719 & 8.4977$^{**}$ & 1.6476 & 5.7562 & 0.286 & 0.00 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

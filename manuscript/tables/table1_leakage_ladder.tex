@@ -1,10 +1,11 @@
 % Auto-generated strictly from verified Phase 1-3 CSVs (seed=42).
-% Requires \usepackage{booktabs,amsmath,amssymb}
+% Requires \usepackage{booktabs,amsmath,amssymb,graphicx}
 \begin{table*}[htbp]
 \centering
 \caption{Multi-layer validation ladder across Experiment A, Experiment A2 ($\mathrm{PhysRes\text{-}TotalIso}$), and Experiment G1 (Feedforward Neural Networks) on Facciorusso (164 specimens, 55 geological sites). Confidence intervals report 2,000 site-cluster bootstrap 95\% BCa bounds; superscript stars report paired two-sided Holm--Wilcoxon significance vs.\ GPR at 55-Site LOSO ($^{*} p<0.05$, $^{**} p<0.01$, $^{***} p<0.001$), and daggers ($^{\dagger}/^{\dagger\dagger\dagger}$) mark significant Damping LOSO MAE recovery over $\mathrm{PhysRes\text{-}MonoResid}$.}
 \label{tab:leakage_ladder}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
 Target & Model & R0 $R^2$ [95\% BCa CI] & Rk(R0) & R1 $R^2$ & R2 LOSO $R^2$ [95\% BCa CI] & Rk(R2) / Sig. & R3 Stress $R^2$ & R2 Viol.(\%) \\
@@ -43,5 +44,6 @@ $D$ (\%) & MLP-Deep-PhysRes-TotalIso & 0.938 & -- & 0.845 & 0.753 & -- & -1.677 
 \bottomrule
 \multicolumn{9}{p{0.95\textwidth}}{\footnotesize Spearman R0 vs.\ R2 rank correlation (11 ML models): $G/G_{\max}$ $\rho = -0.327$ (95\% site-bootstrap CI $[-0.582, -0.027]$, 20,000-perm.\ $p = 0.3292$); $D$ $\rho = 0.309$ (95\% site-bootstrap CI $[0.064, 0.455]$, 20,000-perm.\ $p = 0.3572$).} \\
 \multicolumn{9}{p{0.95\textwidth}}{\footnotesize Note on R0 monotonicity: row-random R0 splits individual curves across folds prior to PAVA, yielding 85.4\%--99.4\% R0 curve violations for \texttt{MLP-*-PhysRes-TotalIso} (and 4.3\%--83.5\% for \texttt{CatBoost-PhysRes}) despite 0.0\% violations at R1--R3.}
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
