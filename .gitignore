@@ -21,7 +21,12 @@ data/**/*.mat
 data/**/*.zip
 data/**/*.csv
 
+# Third-party literature PDFs and annotated outputs (never commit)
+literature_pdfs/
+annotated_pdfs/
+
 # Training scratch, temporary outputs, & OS noise
+artifacts/
 catboost_info/
 *.tmp
 ~$*
